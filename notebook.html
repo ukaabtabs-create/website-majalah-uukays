@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ukasyah ‘Abdurrohman — Personal Profile Magazine 2026</title>
+<meta name="description" content="Profil Ukasyah ‘Abdurrohman, santri dan desainer dari Purbalingga: cerita, pendidikan, hobi, karya, prestasi, nilai, dan cita-cita dalam bentuk buku yang dibalik dengan scroll.">
+<meta property="og:title" content="Ukasyah ‘Abdurrohman — Personal Profile Magazine 2026">
+<meta property="og:description" content="Ini aku, ini ceritaku. Scroll untuk membalik halaman.">
+<meta property="og:type" content="profile">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Ukasyah ‘Abdurrohman","alternateName":["Ukaab","Uu"],"birthDate":"2009-11-26","jobTitle":"Santri & desainer","address":{"@type":"PostalAddress","addressLocality":"Purbalingga","addressRegion":"Jawa Tengah","addressCountry":"ID"},"email":"mailto:ukaabtabs@gmail.com","sameAs":["https://www.instagram.com/uukays"]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#231f20;--paper:#f5efe3;--blue:#7ba3b5;--desk:#1b1a16;--cond:"Barlow Condensed","Arial Narrow",sans-serif;--serif:"EB Garamond",Georgia,serif;--line:rgba(35,31,32,.22)}
+*{box-sizing:border-box;margin:0}
+html{background:var(--desk)}
+body{font-family:var(--serif);color:var(--ink);-webkit-font-smoothing:antialiased}
+.bar{position:fixed;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px clamp(14px,3vw,36px);font:600 12px var(--cond);letter-spacing:.2em;text-transform:uppercase;color:#cfc9b8;pointer-events:none}
+.bar.top{top:0}.bar.bot{bottom:0;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+.bar a{pointer-events:auto;color:inherit;text-decoration:none}.bar b{color:var(--blue)}
+.scroll{position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;display:grid;place-items:center;overflow:hidden;background:radial-gradient(120% 90% at 50% 40%,#2a2923,var(--desk))}
+.book{--w:min(44vw,calc(74svh*.8));--h:calc(var(--w)*1.25);position:relative;width:calc(var(--w)*2);height:var(--h);font-size:calc(var(--w)/36);perspective:2600px;filter:drop-shadow(0 30px 40px rgba(0,0,0,.55))}
+.book.single{--w:min(92vw,calc(76svh/1.55));--h:calc(var(--w)*1.55);width:var(--w);font-size:calc(var(--w)/29)}
+.leaf,.end{position:absolute;top:0;left:50%;width:50%;height:100%}
+.single .leaf,.single .end{left:0;width:100%}
+.leaf{transform-origin:left center;transform-style:preserve-3d;will-change:transform}
+.face{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.back{transform:rotateY(180deg)}
+.paper{background:var(--paper)}
+.front.paper{border-radius:0 .5em .5em 0;box-shadow:inset .9em 0 1.4em -.9em rgba(0,0,0,.28)}
+.back.paper{border-radius:.5em 0 0 .5em;box-shadow:inset -.9em 0 1.4em -.9em rgba(0,0,0,.28)}
+.single .front.paper{border-radius:.5em}
+.sh{position:absolute;inset:0;background:#000;pointer-events:none;opacity:0}
+.front .sh{opacity:calc(var(--a,0)*.5)}.back .sh{opacity:calc((1 - var(--a,0))*.5)}
+.end{background:var(--blue);border-radius:0 .5em .5em 0;color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:.6em;padding:8%}
+.single .end{border-radius:.5em}
+.end h2{font-size:5.6em;color:#fff}
+.end .k{color:#fff;opacity:.85}
+.k{font:600 .68em var(--cond);letter-spacing:.24em;text-transform:uppercase;color:var(--blue)}
+h2{font:700 2.7em/.9 var(--cond);text-transform:uppercase}
+h3{font:600 1.18em/1.1 var(--cond);text-transform:uppercase;letter-spacing:.01em}
+p{font-size:.74em;line-height:1.45}
+.q{font:italic 400 .95em/1.35 var(--serif)}
+.s{opacity:.65;font-style:italic;font-size:.66em}
+.pg{position:absolute;inset:0;padding:7% 8% 9%;display:flex;flex-direction:column;gap:.7em}
+.single .pg{overflow-y:auto;scrollbar-width:none;padding:8% 7% 10%}
+.pn{position:absolute;bottom:3.4%;right:8%;font:600 .62em var(--cond);letter-spacing:.2em;opacity:.55}
+.back .pn{right:auto;left:8%}
+.cover{position:absolute;inset:0;background:var(--paper);display:flex;flex-direction:column}
+.cover .top{background:var(--blue);color:#fff;padding:7% 8% 6%;display:flex;flex-direction:column;gap:.4em}
+.cover .top .k{color:#fff;opacity:.9}
+.cover h1{font:700 8.4em/.84 var(--cond);letter-spacing:.005em}
+.cover .bot{flex:1;min-height:0;padding:6% 8% 8%;display:flex;flex-direction:column;gap:.6em}
+.cover .bot .fg{flex:1}
+.fg{flex:0 0 var(--ph,30%);display:flex;flex-direction:column;gap:.3em;min-height:0}
+.ph{flex:1;min-height:0;display:block;overflow:hidden;background:#d8d2c1}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.ph:hover img{transform:scale(1.05)}
+figcaption{font:italic .6em var(--serif);opacity:.7}
+.toc{display:grid;grid-template-columns:1fr 1fr;gap:.2em 1.2em;margin-top:.5em}
+.toc a{display:grid;grid-template-columns:1.8em 1fr auto;align-items:baseline;gap:.3em;padding:.85em 0 .7em;border-top:1px solid var(--line);color:inherit;text-decoration:none;font:600 1.15em var(--cond);text-transform:uppercase}
+.toc b{font-size:.62em;color:var(--blue);letter-spacing:.14em}.toc i{font:normal 500 .55em var(--cond);letter-spacing:.14em;opacity:.55}
+.toc a:hover{background:var(--blue);color:#fff}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:.7em 1.1em}
+.g2>div{border-top:1px solid var(--line);padding-top:.4em}.g2 h3{font-size:1.05em;text-transform:none}
+.it{display:grid;grid-template-columns:2.1em 1fr;gap:.2em;border-top:1px solid var(--line);padding-top:.5em}
+.it>b{font:600 .72em var(--cond);letter-spacing:.14em;color:var(--blue);padding-top:.3em}
+.it h3{font-size:1.1em}.it p{margin-top:.15em}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:.5em 1.1em}
+.tag{font:600 .88em var(--cond);letter-spacing:.14em;text-transform:uppercase;border-top:1px solid var(--line);padding-top:.5em}
+.tag b{color:var(--blue);margin-right:.6em}
+.box{background:var(--blue);color:#fff;padding:.9em 1em;margin-top:auto}.box .k{color:#fff}.box .q{margin-top:.3em;font-size:1.05em}
+.big{font:700 3.3em/.9 var(--cond);text-transform:uppercase}
+.btn{align-self:flex-start;padding:.7em 1.2em;background:var(--ink);color:var(--paper);text-decoration:none;font:600 .75em var(--cond);letter-spacing:.18em;text-transform:uppercase;border-radius:2em;transition:background .3s}
+.btn:hover{background:var(--blue)}
+.row{display:flex;gap:.6em;flex-wrap:wrap}
+
+/* ===== PARALLAX + HOVER ===== */
+.front{--fl:calc(var(--a,0)*-1)}
+.back{--fl:calc(1 - var(--a,0))}
+.pg :is(.k,h2,h3,p,.q,.s,.it,.tag,.box,.big,.btn,.fg,figcaption,.toc a,.g2>div),.cover :is(h1,.k,.q,.fg),.end>*,.pn{
+  --px:calc(var(--mx,0)*var(--d,1)*.45em);
+  --py:calc(var(--my,0)*var(--d,1)*.35em);
+  --pf:calc(var(--fl,0)*var(--d,1)*.8em);
+  translate:calc(var(--px) + var(--pf)) var(--py);
+  transition:transform .5s cubic-bezier(.2,.8,.2,1),color .3s,background .3s,border-color .3s,letter-spacing .4s,box-shadow .4s,opacity .3s,padding .3s;
+}
+.k{--d:.8}p,.s,figcaption{--d:1.2}.q{--d:1.8}h3{--d:2}.it,.tag,.g2>div,.toc a{--d:1}
+h2,.cover h1{--d:3}.big{--d:3.5}.box{--d:2.6}.btn{--d:2.2}.fg{--d:1.4}.pn{--d:.5}.end>*{--d:2}.end h2{--d:3.4}
+.it p,.it h3,.g2>div>*,.box>*,.tag b,.fg figcaption{--d:.6}
+.ph img{scale:1.2;translate:calc(var(--mx,0)*-.7em + var(--fl,0)*-.4em) calc(var(--my,0)*-.6em)}
+.ph:hover img{transform:scale(1.06) rotate(-.4deg)}
+.cover h1,.end h2,h2{transition:transform .5s cubic-bezier(.2,.8,.2,1),letter-spacing .5s,color .3s}
+@media (hover:hover){
+ .it:hover{transform:translateX(.45em);border-top-color:var(--blue)}
+ .it:hover>b{color:var(--ink)}.it:hover h3{color:var(--blue)}
+ .tag:hover{transform:translateX(.35em);border-top-color:var(--blue);color:var(--blue)}
+ .tag:hover b{margin-right:1em}
+ .g2>div:hover{transform:translateY(-.3em);border-top-color:var(--blue)}.g2>div:hover h3{color:var(--blue)}
+ .box:hover{transform:translateY(-.3em);box-shadow:0 .7em 1.2em -.4em rgba(0,0,0,.35)}
+ h2:hover{transform:translateX(.12em);letter-spacing:.015em;color:var(--blue)}
+ .end h2:hover,.cover .top h1:hover{color:var(--ink)}.cover h1:hover{transform:translateX(.04em);letter-spacing:.02em}
+ .q:hover{transform:translateX(.35em);color:var(--blue)}.box .q:hover,.end .q:hover{color:#fff}
+ h3:hover{transform:translateX(.2em)}
+ .k:hover{letter-spacing:.34em}
+ p:hover,.s:hover{transform:translateX(.2em)}
+ .big:hover{transform:translateX(.15em) skewX(-3deg)}
+ .fg:hover{transform:translateY(-.25em)}.fg:hover figcaption{opacity:1}
+ .toc a:hover{transform:translateX(.4em)}
+ .btn:hover{transform:translateY(-.2em);box-shadow:0 .5em .9em -.3em rgba(0,0,0,.4)}
+ .pn:hover{opacity:1}
+ .bar a:hover{color:#fff}
+}
+@media (prefers-reduced-motion:reduce){
+ .pg :is(.k,h2,h3,p,.q,.s,.it,.tag,.box,.big,.btn,.fg,figcaption,.toc a,.g2>div),.cover :is(h1,.k,.q,.fg),.end>*,.pn,.ph img{translate:none!important;transition:none!important}
+ .ph img{scale:1}
+}
+@media (max-width:759px){.bar{font-size:10px}.hide-m{display:none}}
+</style>
+</head>
+<body>
+<div class="bar top"><a href="#" data-go="0">Ukasyah<b>.</b></a><span class="hide-m">Personal Profile Magazine · Vol. 01 / 2026</span><span id="clock">WIB</span></div>
+<main class="scroll" id="scroll"><div class="stage"><div class="book" id="book"></div></div></main>
+<div class="bar bot"><span>Scroll untuk membalik halaman</span><span id="count">00 / 00</span></div>
+<script>
+(function(){
+var E=encodeURI,pad=function(n){return String(n).padStart(2,"0")};
+var D="assets/magazine/";
+function H(k,t,s){return '<p class="k">'+k+'</p><h2>'+t+'</h2>'+(s?'<p class="q">'+s+'</p>':"")}
+function I(n,t,d,x){return '<div class="it"><b>'+n+'</b><div><h3>'+t+'</h3>'+(d?'<p>'+d+'</p>':"")+(x?'<p class="s">'+x+'</p>':"")+'</div></div>'}
+function G(l,v){return '<div><p class="k">'+l+'</p><h3>'+v+'</h3></div>'}
+function PH(f,alt,cap,h){return '<figure class="fg" style="--ph:'+h+'"><a class="ph" href="'+E(D+f)+'" target="_blank" rel="noopener" aria-label="Buka foto: '+alt+'"><img loading="lazy" src="'+E(D+f)+'" alt="'+alt+'"></a><figcaption>'+cap+'</figcaption></figure>'}
+function pg(c){return '<div class="pg">'+c+'</div>'}
+var toc=[["Who am I",2],["My story",4],["My education",5],["Personality",6],["My hobbies",7],["My talents",8],["Creative world",9],["School life",12],["Friends & people",13],["Achievements",14],["My skills",15],["My values",16],["My favorites",17],["Dream & future",18]];
+var P=[
+/*0*/'<div class="cover"><div class="top"><p class="k">Personal Profile Magazine · Vol. 01 / 2026</p><h1>UKASYAH</h1><p class="k">‘Abdurrohman · Santri · Desainer · XI Taisiru Ar Rahman</p></div><div class="bot">'+PH("cover.jpg","Ukasyah di Puncak Padang Ilalang","Puncak Padang Ilalang, 2026. Di antara hafalan dan langkah kaki.","100%")+'<p class="q">Ini aku, ini ceritaku.</p></div></div>',
+/*1*/pg(H("Daftar isi · Vol. 01 / 2026","Contents")+'<nav class="toc">'+toc.map(function(t,i){return '<a href="#" data-go="'+t[1]+'"><b>'+pad(i+1)+'</b><span>'+t[0]+'</span><i>P. '+pad(t[1])+'</i></a>'}).join("")+'</nav>'),
+/*2*/pg(H("01 · Biodata & perkenalan diri","Who<br>am I?")+PH("potret.jpg","Potret Ukasyah","Potret diri, 2026. ‘Belajar jadi bermanfaat.","42%")+'<p class="q">Nama saya Ukasyah ‘Abdurrohman. Teman-teman memanggil saya Ukaab atau Uu. Saya lahir dan tumbuh di Purbalingga, lalu menempuh pendidikan sebagai santri di Taisiru Ar Rahman.</p>'),
+/*3*/pg(H("Biodata","About <span style='color:var(--blue)'>me</span>")+'<div class="g2">'+G("Nama lengkap","Ukasyah ‘Abdurrohman")+G("Nama panggilan","Ukaab / Uu")+G("Tempat, tgl lahir","Purbalingga, 26 Nov 2009")+G("Kelas","XI · Taisiru Ar Rahman")+G("Hobi","Main bola, memancing")+G("Makanan favorit","Mi ayam")+G("Warna favorit","Hitam, pink, navy")+G("Mapel favorit","Nahwu, Ushul Tafsir, B. Arab, IT")+'</div><div class="g2" style="grid-template-columns:1fr">'+G("Alamat","Karangbanjar, Purbalingga, Jawa Tengah, Indonesia")+'</div><p class="k" style="margin-top:.4em">About me</p><p>Sebagai santri, saya tumbuh di lingkungan yang menempa <b>kemandirian, kepemimpinan, dan kerja sama tim</b> setiap hari. Saya memiliki fondasi karakter yang kuat dalam kejujuran, adaptabilitas, dan komitmen menyelesaikan tugas. Saat ini saya fokus mengembangkan diri di bidang <b>IT, tahfidz, dan bahasa Arab</b>, dan siap memberi kontribusi yang profesional sekaligus amanah.</p>'),
+/*4*/pg(H("02 · Cerita perjalanan saya","My story","Perjalanan saya tidak dimulai dari ruang kelas desain. Ia dimulai dari bangku mengaji, dari jadwal pondok yang ketat, dan dari kebiasaan bangun sebelum matahari.")+I("2009","Lahir di Purbalingga","Lahir dengan rasa ingin tahu besar, dibesarkan di lingkungan yang menanamkan akhlak, kemandirian, dan kerja keras.")+I("2018","Masuk SDIT","Mengenal kehidupan SDIT. Kedisiplinan dan kebiasaan mengaji mulai dibentuk setiap hari.")+I("2024","Menjadi santri SMA","Hidup sebagai santri senior menempa mental untuk lebih mandiri dan belajar memimpin.")+I("2026","Mulai belajar desain","Menemukan ketertarikan besar di dunia kreatif dan belajar desain otodidak di sela waktu mengaji.")+'<div class="box"><p class="k">Future</p><p class="q">Menjadi desainer grafis / UI designer profesional yang tetap membawa nilai-nilai santri yang amanah.</p></div>'),
+/*5*/pg(H("03 · Perjalanan pendidikan saya","My education","Empat jenjang, satu benang merah: belajar untuk jadi berguna.")+I("01","TA Harapan Shaleh · TK/PAUD","2013 — 2015. Pertama kali belajar bersosialisasi, menggambar, dan tampil berani di depan banyak teman.","Guru berkesan: Ust. Abdur · Favorit: membaca Al-Qur’an, mewarnai")+I("02","SDIT Nurul Huda · SD","2015 — 2021. Belajar hidup mandiri sejak dini dan menghafal Al-Qur’an dasar.","Guru berkesan: Ust. Madhi · Favorit: Bahasa Arab")+I("03","Ponpes BinBaz 4 Wangon · SMP","2021 — 2024. Menjadi pengurus organisasi santri yang melatih kepemimpinan dan kerja sama tim.","Guru berkesan: Ust. Yusuf · Favorit: nahwu, shorof, tauhid")+I("04","Taisiru Ar Rahman · SMA/SMK","2024 — sekarang. Santri senior yang mengoordinasi kegiatan pondok dan mendalami keahlian digital secara mandiri.","Favorit: Bahasa Arab, IT, Nahwu")),
+/*6*/pg(H("04 · Siapa saya?","My personality")+PH("voli-malam.jpg","Latihan voli malam","Latihan voli malam, kebersamaan yang membentuk karakter.","27%")+'<div class="cols">'+["Pendiam","Ramah","Kreatif","Humoris","Disiplin","Sabar","Percaya diri","Pemalu","Suka membantu","Suka bekerja sama"].map(function(t,i){return '<p class="tag"><b>'+pad(i+1)+'</b>'+t+'</p>'}).join("")+'</div><p class="k">Menurut saya</p><p>Saya pribadi yang <b>disiplin, berintegritas tinggi, dan cepat beradaptasi</b>. Latar belakang pesantren menempa ketahanan mental untuk tetap tenang di bawah tekanan dan menyelesaikan tanggung jawab secara amanah. Rasa ingin tahu yang besar membuat saya senang belajar hal baru secara otodidak, terutama teknologi dan desain.</p>'),
+/*7*/pg(H("05 · Apa yang saya sukai?","My hobbies")+PH("voli-bola.jpg","Pemain voli memegang bola","Lapangan voli pondok, selepas maghrib · 2026.","24%")+'<div class="cols" style="grid-template-columns:repeat(3,1fr)">'+["Gaming","Drawing","Reading","Volleyball","Football","Photography","Travelling","Badminton","Mancing","Technology","Editing","Music"].map(function(t,i){return '<p class="tag"><b>'+pad(i+1)+'</b>'+t+'</p>'}).join("")+'</div><p class="k">Cerita hobi</p><p>Hobi utama saya adalah bermain bola voli dan olahraga tim lainnya. Di sana saya belajar membangun <b>komunikasi yang solid dan saling percaya</b> antar-pemain. Setiap pertandingan mengajarkan kerja sama, kecepatan mengambil keputusan, dan mental pantang menyerah.</p><p class="q">Di lapangan saya belajar bahwa tim yang baik bergerak seperti satu orang.</p>'),
+/*8*/pg(H("06 · Bakat saya","My talents")+'<p class="q">“Apa yang bisa saya lakukan dengan baik?”</p>'+PH("voli-net.jpg","Turnamen voli malam","Turnamen voli antar-pondok, malam final.","27%")+I("01","Olahraga voli & kepemimpinan tim","Bakat fisik dan strategi dalam voli, serta mampu mengoordinasikan tim dengan komunikasi yang solid.")+I("02","Kreativitas visual","Mengolah ide menjadi karya visual dengan tools digital, dipelajari secara otodidak.")+I("03","Tahfidz & ketekunan mental","Menghafal Al-Qur’an dengan tajwid yang baik, melatih fokus, disiplin, dan daya ingat.")),
+/*9*/pg(H("07 · Karya saya","My creative world","Tiga karya yang paling menggambarkan cara saya berpikir: sederhana, jelas, dan rapi.")+PH("dashboard.jpg","Dashboard manajemen pondok","Work 01 · Dashboard manajemen pondok","27%")+'<p><b>Desain infografis manajemen pondok.</b> Dashboard visual untuk mendata perkembangan santri, dibuat dengan Canva. Idenya menyederhanakan data angka menjadi grafik warna-warni yang mudah dipahami pengurus pesantren.</p><p class="k">Tools</p><h3>Canva</h3>'),
+/*10*/pg('<p class="k">Work 02</p><h2 style="font-size:2.1em">Poster otomotif klasik</h2>'+PH("porsche.jpg","Poster Porsche 911 Reimagined","“911 Reimagined” · Photoshop, 2026","52%")+'<p>Poster bertema retro modern yang diedit di Photoshop. Prosesnya meliputi <b>crop objek mobil, color grading, dan penataan tipografi tebal</b> agar terlihat elegan dan eksklusif.</p><p class="k">Tools</p><h3>Adobe Photoshop</h3>'),
+/*11*/pg('<p class="k">Work 03 · Brochure</p><h2 style="font-size:2.1em">Brosur digital penjualan rumah</h2>'+PH("brosur.jpg","Brosur Property for Sale","“Property for Sale” · Figma, 2026","24%")+'<p>Desain brosur promosi di Figma dengan <b>tata letak minimalis</b> dan kombinasi warna ungu-putih yang bersih, agar informasi fasilitas rumah terlihat jelas dan profesional.</p><p class="k">Tools</p><h3>Figma · Canva</h3><p class="k">Proses kerja</p><p>01 Riset & brief · 02 Sketsa & hierarki · 03 Eksekusi & revisi</p><div class="box"><p class="k">Prinsip kerja</p><p class="q">“Kalau informasinya rumit, tugas desainer adalah membuatnya terasa sederhana.”</p></div>'),
+/*12*/pg('<p class="k">08 · School life</p>'+PH("curug.jpg","Perjalanan pondok ke Curug","Perjalanan pondok ke Curug, akhir semester.","36%")+'<h2>My school life</h2><p class="q">Kebersamaan dan rasa kekeluargaan yang erat antar-santri, tempat kami belajar, berjuang, dan bertumbuh bersama setiap hari.</p><p class="k">Kegiatan</p><p>Aktif di <b>ekstrakurikuler bola voli pondok</b> dan klub digital kreatif, antusias mengikuti class meeting dan pengabdian masyarakat yang melatih kepedulian sosial.</p><p class="k">Cerita ku</p><p>Momen paling berkesan: tim voli kami <b>memenangkan turnamen antar-pondok</b> setelah latihan keras berbulan-bulan. Dari sana saya belajar arti perjuangan, kekompakan, dan ketahanan mental.</p><p class="k" style="margin-top:auto">XI Taisiru Ar Rahman · OSTAR · Klub Digital Kreatif</p>'),
+/*13*/pg(H("09 · Orang-orang di sekitar saya","Friends & people")+I("01","Family","“Sistem pendukung terbesar yang selalu merestui dan mendoakan perjalanan saya di pesantren.”")+I("02","Best friends","“Keluarga kedua dalam suka dan duka: teman berjuang saat lelah menghafal, rekan kompak di lapangan voli.”")+I("03","Teachers","“Pelita yang tulus menuntun saya, memberi teladan akhlak, kesabaran, dan keikhlasan.”")+I("04","Someone who inspires me","“Sosok yang menyelaraskan kekuatan iman dengan kemajuan teknologi: santri juga bisa jadi inovator digital.”")+'<p class="q" style="margin-top:auto">Karakter dan kesuksesan kita hari ini dibentuk oleh ketulusan doa orang-orang hebat di sekitar kita.</p>'),
+/*14*/pg(H("10 · Prestasi & pengalaman","My achievements")+I("01","Juara lomba","Juara 2 Lomba Futsal · Turnamen Pondok · 2024")+I("02","Sertifikat","Lomba Tahfidz 2 Juz · Pondok Pesantren · 2025")+I("03","Prestasi olahraga","Juara 2 Futsal Antar Pelajar · Porseni Daerah · 2025")+I("04","Organisasi","Ketua Divisi Minat & Bakat · OSTAR · 2025")+I("05","Event / kegiatan","Panitia Pelaksana & Koordinator Lapangan · Mukhoyam Tarbawi · 2025")+I("06","Tahfidz","Sertifikasi hafalan 2 juz dengan tajwid · 2025")+I("07","Kepemimpinan","Santri senior & penggerak kegiatan pondok · 2024 — sekarang")+'<p class="q" style="margin-top:auto"><b style="font:700 2em var(--cond);color:var(--blue)">07</b> total prestasi & pengalaman. Setiap kompetisi adalah ruang belajar terbaik untuk membentuk mental pejuang.</p>'),
+/*15*/pg(H("11 · Apa yang saya kuasai?","My skills")+I("01","Design · Mahir","Photoshop, Canva, Figma, dan InDesign untuk poster, infografis, dan brosur digital.")+I("02","Computer · Menengah","Editing video, dasar coding, dan cepat mempelajari tools baru.")+I("03","English · Menengah","Memahami istilah teknis dan dokumentasi desain.")+I("04","Sport · Mahir","Voli dan futsal: koordinasi, strategi, dan mental bertanding.")+I("05","Communication · Menengah","Public speaking, koordinasi kepanitiaan, dan presentasi.")+I("06","Teamwork · Mahir","Kerja sama, amanah, dan disiplin, dibentuk oleh kehidupan pondok.")),
+/*16*/pg(H("12 · Prinsip yang saya pegang","My values","Enam nilai yang saya bawa dari pondok ke ruang kerja.")+'<div class="g2">'+[["01","Honesty","Berani mengatakan yang benar, meski tidak populer."],["02","Discipline","Waktu adalah amanah, dijaga, bukan ditunda."],["03","Responsibility","Menyelesaikan apa yang dimulai, sampai tuntas."],["04","Respect","Mendengar dulu, bicara kemudian."],["05","Kindness","Membantu tanpa diminta dan tanpa diingat."],["06","Hard work","Latihan kecil setiap hari mengalahkan semangat sesaat."]].map(function(v){return '<div><p class="k">'+v[0]+'</p><h3>'+v[1]+'</h3><p>'+v[2]+'</p></div>'}).join("")+'</div><div class="box"><p class="q">“Nilai adalah yang tetap saya lakukan ketika tidak ada yang melihat.”</p></div>'),
+/*17*/pg(H("13 · Things I love","My favorites")+'<div class="g2">'+[["Food","Sate ayam dan masakan rumahan"],["Song","Murattal, lebih sering mendengar Al-Qur’an daripada lagu"],["Movie","Avengers dan Negeri 5 Menara"],["Book","Negeri 5 Menara"],["Sport","Bola voli, sepak bola, dan futsal"],["Game","Mobile Legends dan Free Fire"],["Color","Hijau tua dan biru navy"],["Place","Masjid dan sudut perpustakaan pondok"],["Person","Keluarga dan ustaz pembimbing"],["App","Photoshop, InDesign, Canva, Figma, Instagram"]].map(function(v){return G("Favorite "+v[0],v[1])}).join("")+'</div><div class="box"><p class="k">One more thing</p><p class="q">Hal yang paling saya sukai bukan benda, tapi rasa tenang setelah menyelesaikan tugas dengan baik.</p></div>'),
+/*18*/pg(H("14 · Cita-cita & masa depan","My dream<br>& future")+I("01","My dream","Menjadi pribadi yang bermanfaat bagi keluarga dan masyarakat, hafidz, programmer, dan UI designer profesional.")+I("02","Why?","Ingin membuktikan bahwa santri bisa bersaing di dunia teknologi modern dan menciptakan solusi digital yang bermanfaat.")+I("03","My plan","Belajar coding dan desain secara rutin, rajin berlatih, dan mengikuti kursus daring.")+I("04","My future","Lima sampai sepuluh tahun lagi: mendirikan agensi digital kreatif sendiri atau bekerja di perusahaan teknologi terkemuka, insya Allah.")+'<p class="k">Profesi impian</p><h3>Programmer · Designer · Teacher · Entrepreneur · Pilot</h3><div class="box"><p class="k">Insya Allah</p><p class="q">Satu langkah kecil setiap hari, sepuluh tahun lagi jadi besar.</p></div>'),
+/*19*/pg('<p class="k">My final message</p><p class="big">Keep learning,<br>keep growing.<br><span style="color:var(--blue)">Keep dreaming.</span></p><p class="q">Terima kasih sudah membaca. Ini baru awal, dan saya sedang menuju ke sana.</p><p class="k" style="margin-top:auto">Ada pertanyaan, ide, atau mau menyapa?</p><div class="row"><a class="btn" href="mailto:ukaabtabs@gmail.com">Email</a><a class="btn" href="https://www.instagram.com/uukays" target="_blank" rel="noopener">Instagram @uukays</a></div>')
+];
+var mx=0,my=0,tx=0,ty=0,bx="",raf=0,still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+var book=document.getElementById("book"),scrollEl=document.getElementById("scroll"),countEl=document.getElementById("count"),leaves=[],L=1,single=false;
+function pn(i){return i>0?'<span class="pn">'+pad(i)+'</span>':""}
+function mk(f,b,i){var l=document.createElement("div");l.className="leaf";
+ l.innerHTML='<div class="face front paper">'+f+pn(i)+'<i class="sh"></i></div>'+(b?'<div class="face back paper">'+b+pn(i+1)+'<i class="sh"></i></div>':"");return l}
+function build(){single=innerWidth<760;book.className="book"+(single?" single":"");
+ book.innerHTML='<div class="end"><p class="k">Personal Profile 2026</p><h2>UKASYAH</h2><p class="k">Kelas XI · Taisiru Ar Rahman</p><p class="k">Purbalingga, Jawa Tengah, Indonesia</p></div>';
+ leaves=[];if(single)P.forEach(function(h,i){leaves.push(mk(h,"",i))});else for(var i=0;i<P.length;i+=2)leaves.push(mk(P[i],P[i+1],i));
+ leaves.forEach(function(l){book.appendChild(l)});L=leaves.length;scrollEl.style.height=(L*55+100)+"svh";update()}
+function max(){return Math.max(1,scrollEl.offsetHeight-innerHeight)}
+function update(){var t=Math.min(L,Math.max(0,scrollY/max()*L));
+ leaves.forEach(function(l,i){var a=Math.min(1,Math.max(0,t-i)),e=a<.5?2*a*a:1-Math.pow(-2*a+2,2)/2;
+  l.style.transform="rotateY("+(-180*e)+"deg)";l.style.setProperty("--a",e);l.style.zIndex=e>.5?i+1:L-i+1});
+ var w=book.offsetWidth/(single?1:2);bx=single?"":"translateX("+(-w/2*(1-Math.min(1,t)))+"px)";tilt();
+ countEl.textContent=pad(Math.round(t))+" / "+pad(L)}
+function tilt(){book.style.transform=(bx+(still?"":" rotateX("+(-my*2)+"deg) rotateY("+(mx*2.5)+"deg)")).trim()}
+function ease(){mx+=(tx-mx)*.1;my+=(ty-my)*.1;book.style.setProperty("--mx",mx.toFixed(3));book.style.setProperty("--my",my.toFixed(3));tilt();
+ raf=(Math.abs(tx-mx)>.002||Math.abs(ty-my)>.002)?requestAnimationFrame(ease):0}
+function aim(x,y){if(still)return;tx=Math.max(-1,Math.min(1,x));ty=Math.max(-1,Math.min(1,y));if(!raf)raf=requestAnimationFrame(ease)}
+addEventListener("pointermove",function(e){if(e.pointerType==="touch")return;aim(e.clientX/innerWidth*2-1,e.clientY/innerHeight*2-1)},{passive:true});
+document.addEventListener("pointerleave",function(){aim(0,0)});
+addEventListener("deviceorientation",function(e){if(e.gamma==null)return;aim(e.gamma/30,(e.beta-45)/30)},{passive:true});
+function go(p){var f=single?p:Math.ceil(p/2);scrollTo({top:f/L*max(),behavior:"smooth"})}
+document.addEventListener("click",function(e){var a=e.target.closest("[data-go]");if(a){e.preventDefault();go(+a.dataset.go)}});
+addEventListener("keydown",function(e){var t=scrollY/max()*L,n=null;
+ if(/Arrow(Right|Down)/.test(e.key))n=Math.floor(t+.01)+1;if(/Arrow(Left|Up)/.test(e.key))n=Math.ceil(t-.01)-1;
+ if(n!==null){e.preventDefault();scrollTo({top:Math.min(L,Math.max(0,n))/L*max(),behavior:"smooth"})}});
+var tick=false;addEventListener("scroll",function(){if(!tick){tick=true;requestAnimationFrame(function(){update();tick=false})}},{passive:true});
+var was=innerWidth<760;addEventListener("resize",function(){var s=innerWidth<760;if(s!==was){was=s;build()}else update()});
+function clock(){document.getElementById("clock").textContent="WIB "+new Date().toLocaleTimeString("id-ID",{timeZone:"Asia/Jakarta",hour:"2-digit",minute:"2-digit"}).replace(".",":")}
+clock();setInterval(clock,30000);build();
+})();
+</script>
+</body>
+</html>
