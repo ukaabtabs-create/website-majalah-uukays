@@ -234,7 +234,8 @@ var photoViewer=document.getElementById("photoViewer"),viewerImage=document.getE
 function closePhoto(){photoViewer.classList.remove("open");document.body.classList.remove("viewer-open");viewerImage.removeAttribute("src");if(lastPhotoFocus)lastPhotoFocus.focus();}
 document.addEventListener("click",function(e){var link=e.target.closest("a[data-photo]");if(link){e.preventDefault();lastPhotoFocus=link;viewerImage.src=link.getAttribute("data-photo");viewerImage.alt=link.getAttribute("data-alt")||"Foto";viewerCaption.textContent=link.getAttribute("data-alt")||" ";photoViewer.classList.add("open");document.body.classList.add("viewer-open");viewerClose.focus();}});
 viewerClose.addEventListener("click",closePhoto);photoViewer.addEventListener("click",function(e){if(e.target===photoViewer)closePhoto();});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&photoViewer.classList.contains("open"))closePhoto();});
-\nfunction pn(i){return i>0?'<span class="pn">'+pad(i)+'</span>':""}
+
+function pn(i){return i>0?'<span class="pn">'+pad(i)+'</span>':""}
 function mk(f,b,i){var l=document.createElement("div");l.className="leaf";
  l.innerHTML='<div class="face front paper">'+f+pn(i)+'<i class="sh"></i></div>'+(b?'<div class="face back paper">'+b+pn(i+1)+'<i class="sh"></i></div>':"");return l}
 function build(){single=innerWidth<760;book.className="book"+(single?" single":"");
