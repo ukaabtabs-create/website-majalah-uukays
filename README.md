@@ -8,7 +8,7 @@ Portfolio personal Ukasyah ‘Abdurrohman, dibuat dengan HTML, CSS, dan JavaScri
 - `notebook.html` — alamat lama/alternatif untuk majalah digital.
 
 ## Konten
-Portfolio menampilkan tiga eksplorasi karya: dashboard informasi, poster otomotif, dan brosur digital. Seluruh karya diberi keterangan sebagai proyek eksplorasi personal, bukan klaim pekerjaan klien.
+Portfolio menampilkan tiga eksplorasi karya: dashboard informasi, poster otomotif, dan brosur digital. Seluruh karya ditampilkan sebagai contoh karya; tidak menambahkan klaim klien atau proyek komersial.
 
 ## Menjalankan lokal
 Buka `index.html` melalui browser. Semua aset gambar yang digunakan berada di direktori utama repository.
