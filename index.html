@@ -292,7 +292,7 @@ var P=[
 /*18*/pg(H("14 · Cita-cita & masa depan","My dream<br>& future")+I("01","My dream","Menjadi pribadi yang bermanfaat bagi keluarga dan masyarakat, hafidz, programmer, dan UI designer profesional.")+I("02","Why?","Ingin membuktikan bahwa santri bisa bersaing di dunia teknologi modern dan menciptakan solusi digital yang bermanfaat.")+I("03","My plan","Belajar coding dan desain secara rutin, rajin berlatih, dan mengikuti kursus daring.")+I("04","My future","Lima sampai sepuluh tahun lagi: mendirikan agensi digital kreatif sendiri atau bekerja di perusahaan teknologi terkemuka, insya Allah.")+'<p class="k">Profesi impian</p><h3>Programmer · Designer · Teacher · Entrepreneur · Pilot</h3><div class="box"><p class="k">Insya Allah</p><p class="q">Satu langkah kecil setiap hari, sepuluh tahun lagi jadi besar.</p></div>'),
 /*19*/pg('<p class="k">My final message</p><p class="big">Keep learning,<br>keep growing.<br><span style="color:var(--blue)">Keep dreaming.</span></p><p class="q">Terima kasih sudah membaca. Ini baru awal, dan saya sedang menuju ke sana.</p><p class="k" style="margin-top:auto">Ada pertanyaan, ide, atau mau menyapa?</p><div class="row"><a class="btn" href="mailto:ukaabtabs@gmail.com">Email</a><a class="btn" href="https://www.instagram.com/uukays" target="_blank" rel="noopener">Instagram @uukays</a></div>')
 ];
-var photoViewer=document.getElementById("photoViewer"),photoViewerImage=document.getElementById("photoViewerImage"),photoViewerCaption=document.getElementById("photoViewerCaption"),photoViewerClose=document.getElementById("photoViewerClose"),photoViewerReturn=document.getElementById("photoViewerReturn"),lastPhotoTrigger=null,photoScrollPosition=0;
+var photoViewer=document.getElementById("photoViewer"),photoViewerImage=document.getElementById("photoViewerImage"),photoViewerCaption=document.getElementById("photoViewerCaption"),photoViewerClose=document.getElementById("photoViewerClose"),photoViewerReturn=document.getElementById("photoViewerReturn"),lastPhotoTrigger=null,photoScrollPosition=0,bodyScrollStyles=null;
 function openPhoto(link){
  var image=link.querySelector("img");if(!image)return;
  lastPhotoTrigger=link;photoScrollPosition=window.scrollY;
@@ -300,8 +300,15 @@ function openPhoto(link){
  photoViewerImage.alt=image.alt||"Foto dari majalah";
  var caption=link.parentElement.querySelector("figcaption");
  photoViewerCaption.textContent=caption?caption.textContent:image.alt||"";
- photoViewer.hidden=false;
+ bodyScrollStyles={position:document.body.style.position,top:document.body.style.top,left:document.body.style.left,right:document.body.style.right,width:document.body.style.width,overflow:document.body.style.overflow};
+ document.body.style.position="fixed";
+ document.body.style.top=(-photoScrollPosition)+"px";
+ document.body.style.left="0";
+ document.body.style.right="0";
+ document.body.style.width="100%";
+ document.body.style.overflow="hidden";
  document.documentElement.style.overflow="hidden";
+ photoViewer.hidden=false;
  photoViewerReturn.focus();
 }
 function closePhoto(){
@@ -309,6 +316,15 @@ function closePhoto(){
  photoViewer.hidden=true;
  photoViewerImage.removeAttribute("src");
  document.documentElement.style.overflow="";
+ if(bodyScrollStyles){
+  document.body.style.position=bodyScrollStyles.position;
+  document.body.style.top=bodyScrollStyles.top;
+  document.body.style.left=bodyScrollStyles.left;
+  document.body.style.right=bodyScrollStyles.right;
+  document.body.style.width=bodyScrollStyles.width;
+  document.body.style.overflow=bodyScrollStyles.overflow;
+  bodyScrollStyles=null;
+ }
  var oldBehavior=document.documentElement.style.scrollBehavior;
  document.documentElement.style.scrollBehavior="auto";
  window.scrollTo(0,photoScrollPosition);
