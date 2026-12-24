@@ -1,418 +1,220 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#102d38">
-  <title>Ukasyah ‘Abdurrohman — Personal Portfolio</title>
-  <meta name="description" content="Portfolio personal Ukasyah ‘Abdurrohman: eksplorasi desain visual, teknologi, pendidikan, dan perjalanan belajar sebagai santri.">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Ukasyah ‘Abdurrohman — Personal Portfolio">
-  <meta property="og:description" content="Belajar, berkarya, dan bertumbuh melalui desain visual serta teknologi.">
-  <meta property="og:url" content="https://ukaabtabs-create.github.io/website-majalah-uukays/">
-  <meta property="og:image" content="https://ukaabtabs-create.github.io/website-majalah-uukays/potret.webp">
-  <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"Person","name":"Ukasyah ‘Abdurrohman","alternateName":["Ukaab","Uu"],"jobTitle":"Santri dan pembelajar desain digital","address":{"@type":"PostalAddress","addressLocality":"Purbalingga","addressRegion":"Jawa Tengah","addressCountry":"ID"},"email":"mailto:ukaabtabs@gmail.com","sameAs":["https://www.instagram.com/uukays"]}
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root{
-      --ink:#172b34;--navy:#102d38;--navy-2:#174450;--teal:#24636a;
-      --accent:#e7835d;--cream:#f5f1e8;--paper:#fffdf8;--muted:#66747a;
-      --line:rgba(23,43,52,.14);--display:"Barlow Condensed","Arial Narrow",sans-serif;
-      --body:"DM Sans",Arial,sans-serif;--container:1160px;
-    }
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth;scroll-padding-top:88px;background:var(--cream)}
-    body{margin:0;color:var(--ink);font-family:var(--body);-webkit-font-smoothing:antialiased}
-    img{display:block;max-width:100%}
-    a{color:inherit}
-    button{font:inherit}
-    .container{width:min(var(--container),calc(100% - 48px));margin-inline:auto}
-    .skip-link{position:fixed;z-index:200;left:14px;top:12px;padding:12px 16px;background:var(--paper);color:var(--ink);border-radius:8px;transform:translateY(-160%);font-weight:700}
-    .skip-link:focus{transform:translateY(0)}
-    :focus-visible{outline:3px solid var(--accent);outline-offset:4px}
-    .site-header{position:sticky;z-index:100;top:0;background:rgba(245,241,232,.92);backdrop-filter:blur(16px);border-bottom:1px solid rgba(23,43,52,.08)}
-    .nav-wrap{height:78px;display:flex;align-items:center;justify-content:space-between;gap:28px}
-    .brand{display:flex;gap:11px;align-items:center;text-decoration:none;min-width:max-content}
-    .brand-mark{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:var(--navy);color:var(--cream);font:700 25px var(--display);letter-spacing:-.04em}
-    .brand-text{display:grid;gap:2px}
-    .brand-text strong{font:700 19px/1 var(--display);letter-spacing:.08em}
-    .brand-text small{font-size:9px;letter-spacing:.19em;color:var(--muted);font-weight:700}
-    .primary-nav{display:flex;align-items:center;gap:30px}
-    .primary-nav a{font-size:12px;font-weight:700;text-decoration:none;color:#53636a;transition:color .2s}
-    .primary-nav a:hover{color:var(--accent)}
-    .primary-nav .nav-cta{padding:12px 17px;border-radius:999px;background:var(--navy);color:white}
-    .primary-nav .nav-cta:hover{background:var(--accent);color:#fff}
-    .nav-toggle{display:none;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;width:42px;height:42px;font-size:21px;cursor:pointer}
-    .hero{position:relative;overflow:hidden;background:var(--navy);color:var(--cream);padding:88px 0 78px}
-    .hero:before{content:"";position:absolute;width:580px;height:580px;border:1px solid rgba(255,255,255,.08);border-radius:50%;right:-210px;top:-310px}
-    .hero:after{content:"";position:absolute;width:420px;height:420px;border:1px solid rgba(255,255,255,.08);border-radius:50%;right:-130px;top:-230px}
-    .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:72px}
-    .eyebrow{display:flex;align-items:center;gap:12px;margin:0 0 24px;color:#d7bda9;font-size:10px;letter-spacing:.22em;font-weight:700;text-transform:uppercase}
-    .eyebrow:before{content:"";width:32px;height:1px;background:var(--accent)}
-    h1,h2,h3,p{margin-top:0}
-    .hero h1{margin:0;font:800 clamp(64px,8.3vw,112px)/.83 var(--display);letter-spacing:-.035em;text-transform:uppercase}
-    .hero h1 em{font-style:normal;color:var(--accent)}
-    .hero-lede{max-width:520px;margin:27px 0 29px;color:#d2dcdd;font-size:15px;line-height:1.85}
-    .hero-actions{display:flex;flex-wrap:wrap;gap:12px}
-    .button{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 20px;border:1px solid transparent;border-radius:999px;text-decoration:none;font-size:12px;font-weight:700;transition:transform .2s,background .2s,border-color .2s}
-    .button:hover{transform:translateY(-2px)}
-    .button-light{background:var(--cream);color:var(--navy)}
-    .button-light:hover{background:white}
-    .button-outline{border-color:rgba(255,255,255,.35);color:var(--cream)}
-    .button-outline:hover{border-color:var(--accent);background:rgba(231,131,93,.1)}
-    .hero-tags{display:flex;flex-wrap:wrap;gap:9px;list-style:none;padding:0;margin:30px 0 0}
-    .hero-tags li{padding:8px 11px;border:1px solid rgba(255,255,255,.17);border-radius:999px;color:#c8d5d5;font-size:10px;font-weight:600;letter-spacing:.04em}
-    .hero-visual{position:relative;max-width:445px;margin-left:auto;padding:0 23px 24px 0}
-    .portrait-frame{position:relative;overflow:hidden;aspect-ratio:4/5;border-radius:170px 170px 26px 26px;background:#d7c6ae;box-shadow:22px 24px 0 rgba(231,131,93,.16)}
-    .portrait-frame img{width:100%;height:100%;object-fit:cover;object-position:center 32%}
-    .visual-label{position:absolute;left:-35px;bottom:57px;padding:15px 18px;border:1px solid rgba(255,255,255,.2);border-radius:12px;background:#1b4652;box-shadow:0 12px 35px rgba(0,0,0,.2)}
-    .visual-label small{display:block;color:#d8bba6;font-size:9px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
-    .visual-label strong{display:block;margin-top:5px;color:#fff;font:700 20px var(--display);letter-spacing:.02em}
-    .visual-index{position:absolute;right:0;top:24px;color:rgba(255,255,255,.38);font:600 13px var(--display);letter-spacing:.2em;writing-mode:vertical-rl}
-    .section{padding:105px 0}
-    .section-kicker{display:flex;align-items:center;gap:10px;margin:0 0 14px;color:var(--teal);font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:800}
-    .section-kicker:before{content:"";width:24px;height:2px;background:var(--accent)}
-    .section-heading{max-width:680px;margin:0;font:700 clamp(42px,5.6vw,70px)/.95 var(--display);letter-spacing:-.02em;text-transform:uppercase}
-    .section-heading span{color:var(--accent)}
-    .section-intro{max-width:580px;margin:18px 0 0;color:var(--muted);font-size:14px;line-height:1.85}
-    .quick-facts{background:#e9e3d7;border-bottom:1px solid rgba(23,43,52,.08)}
-    .facts-grid{display:grid;grid-template-columns:repeat(3,1fr)}
-    .fact{padding:26px 30px;border-right:1px solid rgba(23,43,52,.12)}
-    .fact:first-child{padding-left:0}.fact:last-child{border:0}
-    .fact strong{display:block;color:var(--navy);font:700 38px/.9 var(--display)}
-    .fact span{display:block;margin-top:8px;color:var(--muted);font-size:11px;font-weight:600}
-    .about{background:var(--paper)}
-    .about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:82px;align-items:center}
-    .about-photo{position:relative;max-width:390px}
-    .about-photo img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:20px}
-    .about-photo:after{content:"";position:absolute;z-index:0;inset:16px -16px -16px 16px;border:1px solid var(--accent);border-radius:20px;pointer-events:none}
-    .about-copy{position:relative;z-index:1}
-    .about-copy p{color:var(--muted);font-size:14px;line-height:1.9}
-    .about-copy .lead{margin:22px 0 14px;color:var(--ink);font-size:17px;line-height:1.75;font-weight:600}
-    .text-link{display:inline-flex;align-items:center;gap:10px;margin-top:10px;color:var(--teal);text-decoration:none;font-size:12px;font-weight:800}
-    .text-link span{transition:transform .2s}
-    .text-link:hover span{transform:translateX(4px)}
-    .works{background:var(--cream)}
-    .works-top{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:42px}
-    .works-top .section-intro{max-width:370px;margin-bottom:3px}
-    .project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-    .project-card{overflow:hidden;border:1px solid var(--line);border-radius:18px;background:var(--paper);transition:transform .25s,box-shadow .25s}
-    .project-card:hover{transform:translateY(-6px);box-shadow:0 20px 38px rgba(23,43,52,.1)}
-    .project-image{display:block;overflow:hidden;aspect-ratio:1.23;background:#e2d7c9}
-    .project-image img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
-    .project-card:hover .project-image img{transform:scale(1.04)}
-    .project-body{padding:23px 22px 24px}
-    .project-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--teal);font-size:9px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
-    .project-no{color:#a4aaa8}
-    .project-body h3{margin:15px 0 9px;font:700 28px/.96 var(--display);text-transform:uppercase}
-    .project-body p{min-height:74px;margin:0;color:var(--muted);font-size:12px;line-height:1.8}
-    .project-tools{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
-    .project-tools span{padding:7px 9px;border-radius:999px;background:#f0ebe1;color:#56636a;font-size:9px;font-weight:700}
-    .project-note{margin-top:11px;color:#9a6653;font-size:10px;font-weight:700}
-    .journey{background:var(--navy);color:var(--cream)}
-    .journey .section-kicker{color:#eab28f}
-    .journey .section-heading{max-width:720px}
-    .journey .section-intro{color:#c1ced0}
-    .journey-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:48px;border-top:1px solid rgba(255,255,255,.2)}
-    .journey-item{padding:25px 22px 5px 0;border-right:1px solid rgba(255,255,255,.16)}
-    .journey-item:not(:first-child){padding-left:22px}
-    .journey-item:last-child{border:0}
-    .journey-step{display:block;margin-bottom:17px;color:var(--accent);font:700 34px var(--display)}
-    .journey-item h3{margin:0 0 7px;font:700 22px/1 var(--display);text-transform:uppercase}
-    .journey-item p{margin:0;color:#c1ced0;font-size:11px;line-height:1.7}
-    .toolkit{background:var(--paper)}
-    .toolkit-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:70px;margin-top:40px}
-    .tool-list{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-    .tool-item{display:flex;align-items:center;gap:13px;padding:15px 16px;border:1px solid var(--line);border-radius:12px;color:#43535a;font-size:12px;font-weight:700}
-    .tool-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
-    .values-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-    .value-item{padding:17px 0;border-bottom:1px solid var(--line)}
-    .value-item strong{display:block;font:700 24px var(--display);text-transform:uppercase}
-    .value-item span{display:block;margin-top:5px;color:var(--muted);font-size:11px;line-height:1.65}
-    .contact{padding:88px 0;background:#e9e3d7}
-    .contact-panel{display:flex;align-items:center;justify-content:space-between;gap:36px;padding:50px 54px;border-radius:22px;background:var(--navy);color:var(--cream)}
-    .contact-panel .section-heading{max-width:650px}
-    .contact-panel p{max-width:510px;margin:16px 0 0;color:#c1ced0;font-size:13px;line-height:1.8}
-    .contact-actions{display:grid;gap:10px;min-width:180px}
-    .contact-actions a{display:flex;justify-content:center;padding:13px 17px;border:1px solid rgba(255,255,255,.25);border-radius:999px;color:var(--cream);text-decoration:none;font-size:11px;font-weight:700}
-    .contact-actions a:first-child{background:var(--accent);border-color:var(--accent);color:#fff}
-    .contact-actions a:hover{border-color:#fff}
-    .site-footer{padding:24px 0;background:#0b222b;color:#aebdc0}
-    .footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px}
-    .footer-brand{color:#fff;font:700 20px var(--display);letter-spacing:.1em}
-    .footer-inner p{margin:0;font-size:10px}
-    .footer-links{display:flex;gap:18px}
-    .footer-links a{color:#c7d0cf;font-size:10px;text-decoration:none}
-    .footer-links a:hover{color:var(--accent)}
-    @media(max-width:980px){
-      .hero-grid{gap:40px}.about-grid{gap:55px}.project-grid{gap:14px}
-      .contact-panel{padding:40px}.toolkit-grid{gap:40px}
-    }
-    @media(max-width:760px){
-      html{scroll-padding-top:72px}
-      .container{width:min(var(--container),calc(100% - 32px))}
-      .nav-wrap{height:70px}.nav-toggle{display:block}
-      .primary-nav{position:absolute;top:69px;left:0;right:0;display:none;padding:16px 20px 22px;background:var(--cream);border-bottom:1px solid var(--line);box-shadow:0 15px 25px rgba(0,0,0,.08)}
-      .primary-nav.open{display:grid;gap:0}
-      .primary-nav a{padding:13px 4px;border-bottom:1px solid var(--line)}
-      .primary-nav .nav-cta{margin-top:12px;padding:13px 16px;text-align:center;border:0}
-      .hero{padding:65px 0 55px}
-      .hero-grid{grid-template-columns:1fr;gap:46px}
-      .hero h1{font-size:clamp(66px,17vw,98px)}
-      .hero-lede{font-size:14px}
-      .hero-visual{width:min(86%,390px);margin:0 auto;padding-right:17px}
-      .visual-label{left:-16px;bottom:36px}
-      .section{padding:76px 0}
-      .facts-grid{grid-template-columns:repeat(3,1fr)}
-      .fact{padding:20px 14px}.fact:first-child{padding-left:0}
-      .fact strong{font-size:31px}.fact span{font-size:10px;line-height:1.5}
-      .about-grid{grid-template-columns:1fr;gap:48px}
-      .about-photo{width:min(78%,360px);margin-inline:auto}
-      .works-top{display:block;margin-bottom:30px}
-      .works-top .section-intro{margin-top:16px}
-      .project-grid{grid-template-columns:1fr;gap:16px}
-      .project-image{aspect-ratio:1.5}
-      .project-body p{min-height:0}
-      .journey-grid{grid-template-columns:repeat(2,1fr);gap:0;margin-top:34px}
-      .journey-item{padding:20px 15px 22px 0;border-bottom:1px solid rgba(255,255,255,.16)}
-      .journey-item:nth-child(2){border-right:0;padding-left:15px}
-      .journey-item:nth-child(3){padding-left:0}
-      .journey-item:nth-child(4){padding-left:15px;border-right:0}
-      .toolkit-grid{grid-template-columns:1fr;gap:42px}
-      .contact{padding:65px 0}
-      .contact-panel{display:block;padding:32px 25px}
-      .contact-actions{display:flex;flex-wrap:wrap;margin-top:25px}
-      .contact-actions a{flex:1 1 130px}
-      .footer-inner{flex-wrap:wrap}
-    }
-    @media(max-width:420px){
-      .brand-text strong{font-size:17px}
-      .brand-text small{font-size:8px}
-      .hero h1{font-size:64px}
-      .hero-tags li{font-size:9px}
-      .facts-grid{gap:0}
-      .fact{padding-right:9px;padding-left:9px}
-      .fact strong{font-size:28px}
-      .journey-grid{grid-template-columns:1fr}
-      .journey-item,.journey-item:not(:first-child){padding:19px 0;border-right:0}
-      .tool-list{grid-template-columns:1fr}
-      .values-list{grid-template-columns:1fr 1fr}
-      .footer-links{width:100%}
-    }
-    @media(prefers-reduced-motion:reduce){
-      *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ukasyah ‘Abdurrohman — Personal Profile Magazine 2026</title>
+<meta name="description" content="Profil Ukasyah ‘Abdurrohman, santri dan desainer dari Purbalingga: cerita, pendidikan, hobi, karya, prestasi, nilai, dan cita-cita dalam bentuk buku yang dibalik dengan scroll.">
+<meta property="og:title" content="Ukasyah ‘Abdurrohman — Personal Profile Magazine 2026">
+<meta property="og:description" content="Majalah profil digital full-color dengan efek halaman 3D.">
+<meta property="og:type" content="profile">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Ukasyah ‘Abdurrohman","alternateName":["Ukaab","Uu"],"birthDate":"2009-11-26","jobTitle":"Santri & desainer","address":{"@type":"PostalAddress","addressLocality":"Purbalingga","addressRegion":"Jawa Tengah","addressCountry":"ID"},"email":"mailto:ukaabtabs@gmail.com","sameAs":["https://www.instagram.com/uukays"]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#242224;--paper:#e9e7e4;--blue:#777477;--desk:#171516;--cond:"Barlow Condensed","Arial Narrow",sans-serif;--serif:"EB Garamond",Georgia,serif;--line:rgba(35,31,32,.22)}
+*{box-sizing:border-box;margin:0}
+html{background:var(--desk)}
+body{font-family:var(--serif);color:var(--ink);-webkit-font-smoothing:antialiased}
+.bar{position:fixed;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px clamp(14px,3vw,36px);font:600 12px var(--cond);letter-spacing:.2em;text-transform:uppercase;color:#cfc9b8;pointer-events:none}
+.bar.top{top:0}.bar.bot{bottom:0;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+.bar a{pointer-events:auto;color:inherit;text-decoration:none}.bar b{color:var(--blue)}
+.scroll{position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;display:grid;place-items:center;overflow:hidden;background:radial-gradient(120% 90% at 50% 40%,#2a2923,var(--desk))}
+.book{--w:min(44vw,calc(74svh*.8));--h:calc(var(--w)*1.25);position:relative;width:calc(var(--w)*2);height:var(--h);font-size:calc(var(--w)/36);perspective:2600px;filter:drop-shadow(0 30px 40px rgba(0,0,0,.55))}
+.book.single{--w:min(92vw,calc(76svh/1.55));--h:calc(var(--w)*1.55);width:var(--w);font-size:calc(var(--w)/29)}
+.leaf,.end{position:absolute;top:0;left:50%;width:50%;height:100%}
+.single .leaf,.single .end{left:0;width:100%}
+.leaf{transform-origin:left center;transform-style:preserve-3d;will-change:transform}
+.face{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.back{transform:rotateY(180deg)}
+.paper{background:var(--paper)}
+.front.paper{border-radius:0 .5em .5em 0;box-shadow:inset .9em 0 1.4em -.9em rgba(0,0,0,.28)}
+.back.paper{border-radius:.5em 0 0 .5em;box-shadow:inset -.9em 0 1.4em -.9em rgba(0,0,0,.28)}
+.single .front.paper{border-radius:.5em}
+.sh{position:absolute;inset:0;background:#000;pointer-events:none;opacity:0}
+.front .sh{opacity:calc(var(--a,0)*.5)}.back .sh{opacity:calc((1 - var(--a,0))*.5)}
+.end{background:var(--blue);border-radius:0 .5em .5em 0;color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:.6em;padding:8%}
+.single .end{border-radius:.5em}
+.end h2{font-size:5.6em;color:#fff}
+.end .k{color:#fff;opacity:.85}
+.k{font:600 .68em var(--cond);letter-spacing:.24em;text-transform:uppercase;color:var(--blue)}
+h2{font:700 2.7em/.9 var(--cond);text-transform:uppercase}
+h3{font:600 1.18em/1.1 var(--cond);text-transform:uppercase;letter-spacing:.01em}
+p{font-size:.74em;line-height:1.45}
+.q{font:italic 400 .95em/1.35 var(--serif)}
+.s{opacity:.65;font-style:italic;font-size:.66em}
+.pg{position:absolute;inset:0;padding:7% 8% 9%;display:flex;flex-direction:column;gap:.7em}
+.single .pg{overflow-y:auto;scrollbar-width:none;padding:8% 7% 10%}
+.pn{position:absolute;bottom:3.4%;right:8%;font:600 .62em var(--cond);letter-spacing:.2em;opacity:.55}
+.back .pn{right:auto;left:8%}
+.cover{position:absolute;inset:0;background:var(--paper);display:flex;flex-direction:column}
+.cover .top{background:var(--blue);color:#fff;padding:7% 8% 6%;display:flex;flex-direction:column;gap:.4em}
+.cover .top .k{color:#fff;opacity:.9}
+.cover h1{font:700 8.4em/.84 var(--cond);letter-spacing:.005em}
+.cover .bot{flex:1;min-height:0;padding:6% 8% 8%;display:flex;flex-direction:column;gap:.6em}
+.cover .bot .fg{flex:1}
+.fg{flex:0 0 var(--ph,30%);display:flex;flex-direction:column;gap:.3em;min-height:0}
+.ph{flex:1;min-height:0;display:block;overflow:hidden;background:#d8d2c1}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.ph:hover img{transform:scale(1.05)}
+figcaption{font:italic .6em var(--serif);opacity:.7}
+.toc{display:grid;grid-template-columns:1fr 1fr;gap:.2em 1.2em;margin-top:.5em}
+.toc a{display:grid;grid-template-columns:1.8em 1fr auto;align-items:baseline;gap:.3em;padding:.85em 0 .7em;border-top:1px solid var(--line);color:inherit;text-decoration:none;font:600 1.15em var(--cond);text-transform:uppercase}
+.toc b{font-size:.62em;color:var(--blue);letter-spacing:.14em}.toc i{font:normal 500 .55em var(--cond);letter-spacing:.14em;opacity:.55}
+.toc a:hover{background:var(--blue);color:#fff}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:.7em 1.1em}
+.g2>div{border-top:1px solid var(--line);padding-top:.4em}.g2 h3{font-size:1.05em;text-transform:none}
+.it{display:grid;grid-template-columns:2.1em 1fr;gap:.2em;border-top:1px solid var(--line);padding-top:.5em}
+.it>b{font:600 .72em var(--cond);letter-spacing:.14em;color:var(--blue);padding-top:.3em}
+.it h3{font-size:1.1em}.it p{margin-top:.15em}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:.5em 1.1em}
+.tag{font:600 .88em var(--cond);letter-spacing:.14em;text-transform:uppercase;border-top:1px solid var(--line);padding-top:.5em}
+.tag b{color:var(--blue);margin-right:.6em}
+.box{background:var(--blue);color:#fff;padding:.9em 1em;margin-top:auto}.box .k{color:#fff}.box .q{margin-top:.3em;font-size:1.05em}
+.big{font:700 3.3em/.9 var(--cond);text-transform:uppercase}
+.btn{align-self:flex-start;padding:.7em 1.2em;background:var(--ink);color:var(--paper);text-decoration:none;font:600 .75em var(--cond);letter-spacing:.18em;text-transform:uppercase;border-radius:2em;transition:background .3s}
+.btn:hover{background:var(--blue)}
+.row{display:flex;gap:.6em;flex-wrap:wrap}
+@media (max-width:759px){.bar{font-size:10px}.hide-m{display:none}}
+
+/* MONOCHROME EDITORIAL UPDATE */
+:root{--ink:#252325;--paper:#e9e7e4;--blue:#777477;--desk:#171516;--line:rgba(37,35,37,.22)}
+html{background:#171516;scroll-behavior:smooth}
+.stage{background:radial-gradient(110% 90% at 50% 42%,#343133 0%,#1d1b1c 58%,#121112 100%)}
+.book{filter:drop-shadow(0 34px 48px rgba(0,0,0,.62))}
+.paper{background:#e9e7e4}
+.cover .top{background:#242224}
+.cover .top .k{color:#c9c6c4}
+.cover h1{letter-spacing:.025em}
+.k,.it>b,.toc b,.tag b{color:#777477}
+.end{background:#292729}
+.box{background:#292729}
+.btn{background:#292729;border:1px solid rgba(255,255,255,.12)}
+.btn:hover{background:#777477}
+.ph{background:#b8b5b2}
+.ph img{filter:grayscale(1) contrast(.94) brightness(.82)}
+.ph:hover img{filter:grayscale(1) contrast(1.04) brightness(.96)}
+.bar{color:#d1cdca;text-shadow:0 1px 12px rgba(0,0,0,.45)}
+.bar b{color:#aaa6a3}
+.toc a{transition:background .25s,color .25s,padding .25s}
+.toc a:hover{background:#292729;color:#f2efec;padding-left:.45em}
+.pg{gap:.72em}
+.pn{font-variant-numeric:tabular-nums}
+@media(max-width:759px){
+ .book.single{--w:min(88vw,calc(72svh/1.55));}
+ .single .pg{padding:8% 7% 13%;gap:.65em}
+ .single h2{font-size:2.45em}
+ .single p{font-size:.82em;line-height:1.48}
+ .single .toc{gap:.15em .8em}
+ .single .toc a{font-size:1.02em}
+ .bar.bot{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ph img,.toc a,.btn{transition:none}}
+
+
+
+/* FULL-COLOUR EDITION + CLOSED BACK COVER */
+:root{
+ --ink:#17232b;
+ --paper:#fffaf1;
+ --blue:#d65a35;
+ --desk:#101c27;
+ --line:rgba(23,35,43,.2);
+}
+html{background:var(--desk)}
+.stage{background:radial-gradient(110% 90% at 50% 42%,#304a58 0%,#172c39 58%,#0b141c 100%)}
+.paper{background:var(--paper)}
+.cover{background:var(--paper)}
+.cover .top{background:linear-gradient(135deg,#15394a 0%,#1c5360 58%,#d65a35 150%);color:#fff}
+.cover .top .k{color:#f4dcae;opacity:1}
+.cover h1{color:#fff}
+.cover .bot{background:linear-gradient(180deg,#fffaf1 0%,#f5ead9 100%)}
+.k,.it>b,.toc b,.tag b{color:#c34c2d}
+.end{background:linear-gradient(145deg,#15394a 0%,#1d5360 58%,#d65a35 140%);color:#fff;box-shadow:inset 0 0 0 .12em rgba(255,255,255,.13)}
+.end h2{color:#fff;text-shadow:0 .08em .2em rgba(0,0,0,.18)}
+.end .k{color:#f4dcae;opacity:1}
+.box{background:linear-gradient(120deg,#15394a,#24616a);color:#fff}
+.box .k{color:#f4dcae}
+.btn{background:#173d4c;color:#fff;border:1px solid rgba(23,61,76,.15)}
+.btn:hover{background:#d65a35}
+.ph{background:#e7d7bd}
+.ph img{filter:none !important;mix-blend-mode:normal}
+.ph:hover img{filter:none !important;transform:scale(1.055)}
+.bar{color:#fff4e4;text-shadow:0 1px 12px rgba(0,0,0,.55)}
+.bar b{color:#f2b85b}
+.toc a:hover{background:#173d4c;color:#fff}
+.tag{border-color:var(--line)}
+.g2>div,.it,.toc a{border-color:var(--line)}
+.pn{color:#27343b}
+/* Sampul belakang: saat seluruh halaman selesai dibalik, buku tampak tertutup. */
+.end:before{content:"UA  ·  PERSONAL JOURNAL";font:600 .68em var(--cond);letter-spacing:.28em;color:#f4dcae;border-bottom:1px solid rgba(255,255,255,.35);padding-bottom:1.1em;margin-bottom:.4em}
+.end:after{content:"VOL. 01  /  2026     •     @UUKAYS";font:600 .62em var(--cond);letter-spacing:.2em;color:rgba(255,255,255,.8);margin-top:1.3em}
+@media(prefers-reduced-motion:reduce){.ph img{transition:none}}
+
+</style>
 </head>
 <body>
-  <a class="skip-link" href="#main">Lewati ke konten</a>
-  <header class="site-header">
-    <div class="container nav-wrap">
-      <a class="brand" href="#home" aria-label="Ukasyah, kembali ke beranda">
-        <span class="brand-mark">U.</span>
-        <span class="brand-text"><strong>UKASYAH</strong><small>PERSONAL PORTFOLIO</small></span>
-      </a>
-      <button class="nav-toggle" id="navToggle" type="button" aria-label="Buka navigasi" aria-expanded="false" aria-controls="primaryNav">☰</button>
-      <nav class="primary-nav" id="primaryNav" aria-label="Navigasi utama">
-        <a href="#about">Tentang</a>
-        <a href="#works">Karya</a>
-        <a href="#journey">Pendidikan</a>
-        <a href="#toolkit">Fokus belajar</a>
-        <a class="nav-cta" href="majalah.html">Baca Majalah 3D ↗</a>
-      </nav>
-    </div>
-  </header>
-
-  <main id="main">
-    <section class="hero" id="home">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow">Personal portfolio · 2026</p>
-          <h1>Belajar.<br><em>Berkarya.</em><br>Bertumbuh.</h1>
-          <p class="hero-lede">Saya Ukasyah ‘Abdurrohman, seorang santri yang tertarik pada desain visual, teknologi, dan pengembangan diri. Saya senang belajar hal baru dan mengubah ide menjadi karya yang jelas, rapi, serta bermanfaat.</p>
-          <div class="hero-actions">
-            <a class="button button-light" href="#works">Jelajahi karya <span aria-hidden="true">↘</span></a>
-            <a class="button button-outline" href="majalah.html">Lihat majalah 3D <span aria-hidden="true">↗</span></a>
-          </div>
-          <ul class="hero-tags" aria-label="Area ketertarikan">
-            <li>Visual design</li><li>Digital learning</li><li>Teamwork</li>
-          </ul>
-        </div>
-        <div class="hero-visual">
-          <div class="portrait-frame">
-            <img src="potret.webp" alt="Potret Ukasyah" width="700" height="875" fetchpriority="high">
-          </div>
-          <div class="visual-label"><small>Belajar · Berkarya · Bertumbuh</small><strong>One step at a time.</strong></div>
-          <span class="visual-index" aria-hidden="true">PORTFOLIO / 01</span>
-        </div>
-      </div>
-    </section>
-
-    <div class="quick-facts" aria-label="Ringkasan portfolio">
-      <div class="container facts-grid">
-        <div class="fact"><strong>03</strong><span>Karya pilihan yang ditampilkan</span></div>
-        <div class="fact"><strong>20</strong><span>Halaman pada majalah digital</span></div>
-        <div class="fact"><strong>01</strong><span>Perjalanan belajar yang terus berjalan</span></div>
-      </div>
-    </div>
-
-    <section class="section about" id="about">
-      <div class="container about-grid">
-        <div class="about-photo">
-          <img src="cover.webp" alt="Perjalanan di alam terbuka, salah satu momen dalam majalah profil" width="700" height="875" loading="lazy" decoding="async">
-        </div>
-        <div class="about-copy">
-          <p class="section-kicker">01 / Tentang saya</p>
-          <h2 class="section-heading">Bertumbuh dengan <span>rasa ingin tahu.</span></h2>
-          <p class="lead">Bagi saya, proses belajar bukan hanya tentang menguasai alat, tetapi juga membangun karakter dan memberi manfaat lewat apa yang dibuat.</p>
-          <p>Sebagai santri di Taisiru Ar Rahman, saya belajar tentang kedisiplinan, tanggung jawab, dan kerja sama. Di luar kegiatan belajar, saya mengeksplorasi desain visual dan teknologi secara mandiri, mulai dari mengolah gambar sampai menyusun informasi agar lebih mudah dipahami.</p>
-          <p>Saya masih terus bertumbuh. Portfolio ini menjadi catatan proses, karya, dan hal-hal yang sedang saya pelajari.</p>
-          <a class="text-link" href="majalah.html">Kenali perjalanan saya lebih lengkap <span aria-hidden="true">→</span></a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section works" id="works">
-      <div class="container">
-        <div class="works-top">
-          <div>
-            <p class="section-kicker">02 / Pilihan karya</p>
-            <h2 class="section-heading">Ide yang menjadi <span>visual.</span></h2>
-          </div>
-          <p class="section-intro">Tiga eksplorasi yang mewakili hal yang sedang saya pelajari: menyusun informasi, mengolah visual, dan membangun tata letak yang rapi.</p>
-        </div>
-        <div class="project-grid">
-          <article class="project-card">
-            <a class="project-image" href="dashboard.webp" target="_blank" rel="noopener" aria-label="Buka gambar dashboard manajemen pondok">
-              <img src="dashboard.webp" alt="Desain dashboard manajemen pondok" width="900" height="650" loading="lazy" decoding="async">
-            </a>
-            <div class="project-body">
-              <div class="project-meta"><span>Information design</span><span class="project-no">01</span></div>
-              <h3>Dashboard manajemen pondok</h3>
-              <p>Eksplorasi visual untuk menyederhanakan data dan perkembangan santri agar informasi lebih mudah dibaca oleh pengurus.</p>
-              <div class="project-tools"><span>Canva</span><span>Infografis</span></div>
-              <div class="project-note">Karya dalam portofolio</div>
-            </div>
-          </article>
-          <article class="project-card">
-            <a class="project-image" href="porsche.webp" target="_blank" rel="noopener" aria-label="Buka poster otomotif">
-              <img src="porsche.webp" alt="Poster otomotif bertema Porsche 911 Reimagined" width="900" height="650" loading="lazy" decoding="async">
-            </a>
-            <div class="project-body">
-              <div class="project-meta"><span>Visual composition</span><span class="project-no">02</span></div>
-              <h3>Poster otomotif klasik</h3>
-              <p>Latihan komposisi visual bertema otomotif dengan fokus pada pemotongan objek, pengolahan warna, dan tipografi.</p>
-              <div class="project-tools"><span>Photoshop</span><span>Typography</span></div>
-              <div class="project-note">Karya dalam portofolio</div>
-            </div>
-          </article>
-          <article class="project-card">
-            <a class="project-image" href="brosur.webp" target="_blank" rel="noopener" aria-label="Buka brosur digital properti">
-              <img src="brosur.webp" alt="Brosur digital Property for Sale" width="900" height="650" loading="lazy" decoding="async">
-            </a>
-            <div class="project-body">
-              <div class="project-meta"><span>Layout design</span><span class="project-no">03</span></div>
-              <h3>Brosur digital properti</h3>
-              <p>Latihan menyusun informasi properti dalam layout promosi yang teratur, dengan perhatian pada hierarki dan keterbacaan.</p>
-              <div class="project-tools"><span>Figma</span><span>Canva</span></div>
-              <div class="project-note">Karya dalam portofolio</div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section journey" id="journey">
-      <div class="container">
-        <p class="section-kicker">03 / Pendidikan</p>
-        <h2 class="section-heading">Belajar, dari satu <span>tahap ke tahap lain.</span></h2>
-        <p class="section-intro">Perjalanan pendidikan yang membentuk dasar belajar, kemandirian, dan pengalaman hidup bersama.</p>
-        <div class="journey-grid">
-          <article class="journey-item"><span class="journey-step">01</span><h3>TA Harapan Shaleh</h3><p>TK / PAUD</p></article>
-          <article class="journey-item"><span class="journey-step">02</span><h3>SDIT Nurul Huda</h3><p>Sekolah dasar</p></article>
-          <article class="journey-item"><span class="journey-step">03</span><h3>Ponpes BinBaz 4 Wangon</h3><p>Sekolah menengah pertama</p></article>
-          <article class="journey-item"><span class="journey-step">04</span><h3>Taisiru Ar Rahman</h3><p>Sekolah menengah · saat ini</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section toolkit" id="toolkit">
-      <div class="container">
-        <p class="section-kicker">04 / Fokus belajar</p>
-        <h2 class="section-heading">Alat dan nilai yang <span>terus diasah.</span></h2>
-        <div class="toolkit-grid">
-          <div>
-            <h3 style="font:700 27px var(--display);text-transform:uppercase">Tools & eksplorasi</h3>
-            <div class="tool-list">
-              <div class="tool-item"><span class="tool-dot"></span>Canva</div>
-              <div class="tool-item"><span class="tool-dot"></span>Adobe Photoshop</div>
-              <div class="tool-item"><span class="tool-dot"></span>Figma</div>
-              <div class="tool-item"><span class="tool-dot"></span>Adobe InDesign</div>
-              <div class="tool-item"><span class="tool-dot"></span>Dasar coding</div>
-              <div class="tool-item"><span class="tool-dot"></span>Editing video</div>
-            </div>
-          </div>
-          <div>
-            <h3 style="font:700 27px var(--display);text-transform:uppercase">Prinsip yang dijaga</h3>
-            <div class="values-list">
-              <div class="value-item"><strong>Amanah</strong><span>Menjaga kepercayaan dan tanggung jawab.</span></div>
-              <div class="value-item"><strong>Disiplin</strong><span>Menghargai waktu dan proses.</span></div>
-              <div class="value-item"><strong>Kolaborasi</strong><span>Mendengar, berbagi peran, dan bekerja sama.</span></div>
-              <div class="value-item"><strong>Tekun</strong><span>Berlatih dan memperbaiki diri secara bertahap.</span></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="contact" id="contact">
-      <div class="container">
-        <div class="contact-panel">
-          <div>
-            <p class="section-kicker">05 / Hubungi saya</p>
-            <h2 class="section-heading">Mari bertukar ide dan <span>belajar bersama.</span></h2>
-            <p>Terima kasih sudah berkunjung. Saya terbuka untuk sapaan, saran, dan diskusi seputar desain visual maupun proses belajar.</p>
-          </div>
-          <div class="contact-actions">
-            <a href="mailto:ukaabtabs@gmail.com">Kirim email ↗</a>
-            <a href="https://www.instagram.com/uukays" target="_blank" rel="noopener">Instagram ↗</a>
-            <a href="majalah.html">Baca majalah 3D ↗</a>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <span class="footer-brand">UKASYAH.</span>
-      <p>© 2026 Ukasyah ‘Abdurrohman · Dibuat dengan semangat belajar.</p>
-      <div class="footer-links"><a href="#home">Kembali ke atas ↑</a><a href="majalah.html">Majalah 3D</a></div>
-    </div>
-  </footer>
-
-  <script>
-    (function(){
-      var toggle=document.getElementById("navToggle");
-      var nav=document.getElementById("primaryNav");
-      toggle.addEventListener("click",function(){
-        var open=toggle.getAttribute("aria-expanded")==="true";
-        toggle.setAttribute("aria-expanded",String(!open));
-        toggle.setAttribute("aria-label",open?"Buka navigasi":"Tutup navigasi");
-        nav.classList.toggle("open",!open);
-      });
-      nav.querySelectorAll("a").forEach(function(link){
-        link.addEventListener("click",function(){
-          nav.classList.remove("open");
-          toggle.setAttribute("aria-expanded","false");
-          toggle.setAttribute("aria-label","Buka navigasi");
-        });
-      });
-    })();
-  </script>
+<div class="bar top"><a href="#" data-go="0">Ukasyah<b>.</b></a><span class="hide-m">Personal Profile Magazine · Vol. 01 / 2026</span><span id="clock">WIB</span></div>
+<main class="scroll" id="scroll"><div class="stage"><div class="book" id="book"></div></div></main>
+<div class="bar bot"><span>Scroll untuk membalik halaman</span><span id="count">00 / 00</span></div>
+<script>
+(function(){
+var E=encodeURI,pad=function(n){return String(n).padStart(2,"0")};
+var D="assets/magazine/";
+function H(k,t,s){return '<p class="k">'+k+'</p><h2>'+t+'</h2>'+(s?'<p class="q">'+s+'</p>':"")}
+function I(n,t,d,x){return '<div class="it"><b>'+n+'</b><div><h3>'+t+'</h3>'+(d?'<p>'+d+'</p>':"")+(x?'<p class="s">'+x+'</p>':"")+'</div></div>'}
+function G(l,v){return '<div><p class="k">'+l+'</p><h3>'+v+'</h3></div>'}
+function PH(f,alt,cap,h){return '<figure class="fg" style="--ph:'+h+'"><a class="ph" href="'+E(D+f)+'" target="_blank" rel="noopener" aria-label="Buka foto: '+alt+'"><img loading="lazy" src="'+E(D+f)+'" alt="'+alt+'"></a><figcaption>'+cap+'</figcaption></figure>'}
+function pg(c){return '<div class="pg">'+c+'</div>'}
+var toc=[["Who am I",2],["My story",4],["My education",5],["Personality",6],["My hobbies",7],["My talents",8],["Creative world",9],["School life",12],["Friends & people",13],["Achievements",14],["My skills",15],["My values",16],["My favorites",17],["Dream & future",18]];
+var P=[
+/*0*/'<div class="cover"><div class="top"><p class="k">Personal Profile Magazine · Vol. 01 / 2026</p><h1>UKASYAH</h1><p class="k">‘Abdurrohman · Santri · Desainer · XI Taisiru Ar Rahman</p></div><div class="bot">'+PH("cover.webp","Ukasyah di Puncak Padang Ilalang","Puncak Padang Ilalang, 2026. Di antara hafalan dan langkah kaki.","100%")+'<p class="q">Ini aku, ini ceritaku.</p></div></div>',
+/*1*/pg(H("Daftar isi · Vol. 01 / 2026","Contents")+'<nav class="toc">'+toc.map(function(t,i){return '<a href="#" data-go="'+t[1]+'"><b>'+pad(i+1)+'</b><span>'+t[0]+'</span><i>P. '+pad(t[1])+'</i></a>'}).join("")+'</nav>'),
+/*2*/pg(H("01 · Biodata & perkenalan diri","Who<br>am I?")+PH("potret.webp","Potret Ukasyah","Potret diri, 2026. ‘Belajar jadi bermanfaat.","42%")+'<p class="q">Nama saya Ukasyah ‘Abdurrohman. Teman-teman memanggil saya Ukaab atau Uu. Saya lahir dan tumbuh di Purbalingga, lalu menempuh pendidikan sebagai santri di Taisiru Ar Rahman.</p>'),
+/*3*/pg(H("Biodata","About <span style='color:var(--blue)'>me</span>")+'<div class="g2">'+G("Nama lengkap","Ukasyah ‘Abdurrohman")+G("Nama panggilan","Ukaab / Uu")+G("Tempat, tgl lahir","Purbalingga, 26 Nov 2009")+G("Kelas","XI · Taisiru Ar Rahman")+G("Hobi","Main bola, memancing")+G("Makanan favorit","Mi ayam")+G("Warna favorit","Hitam, pink, navy")+G("Mapel favorit","Nahwu, Ushul Tafsir, B. Arab, IT")+'</div><div class="g2" style="grid-template-columns:1fr">'+G("Alamat","Karangbanjar, Purbalingga, Jawa Tengah, Indonesia")+'</div><p class="k" style="margin-top:.4em">About me</p><p>Sebagai santri, saya tumbuh di lingkungan yang menempa <b>kemandirian, kepemimpinan, dan kerja sama tim</b> setiap hari. Saya memiliki fondasi karakter yang kuat dalam kejujuran, adaptabilitas, dan komitmen menyelesaikan tugas. Saat ini saya fokus mengembangkan diri di bidang <b>IT, tahfidz, dan bahasa Arab</b>, dan siap memberi kontribusi yang profesional sekaligus amanah.</p>'),
+/*4*/pg(H("02 · Cerita perjalanan saya","My story","Perjalanan saya tidak dimulai dari ruang kelas desain. Ia dimulai dari bangku mengaji, dari jadwal pondok yang ketat, dan dari kebiasaan bangun sebelum matahari.")+I("2009","Lahir di Purbalingga","Lahir dengan rasa ingin tahu besar, dibesarkan di lingkungan yang menanamkan akhlak, kemandirian, dan kerja keras.")+I("2018","Masuk SDIT","Mengenal kehidupan SDIT. Kedisiplinan dan kebiasaan mengaji mulai dibentuk setiap hari.")+I("2024","Menjadi santri SMA","Hidup sebagai santri senior menempa mental untuk lebih mandiri dan belajar memimpin.")+I("2026","Mulai belajar desain","Menemukan ketertarikan besar di dunia kreatif dan belajar desain otodidak di sela waktu mengaji.")+'<div class="box"><p class="k">Future</p><p class="q">Menjadi desainer grafis / UI designer profesional yang tetap membawa nilai-nilai santri yang amanah.</p></div>'),
+/*5*/pg(H("03 · Perjalanan pendidikan saya","My education","Empat jenjang, satu benang merah: belajar untuk jadi berguna.")+I("01","TA Harapan Shaleh · TK/PAUD","2013 — 2015. Pertama kali belajar bersosialisasi, menggambar, dan tampil berani di depan banyak teman.","Guru berkesan: Ust. Abdur · Favorit: membaca Al-Qur’an, mewarnai")+I("02","SDIT Nurul Huda · SD","2015 — 2021. Belajar hidup mandiri sejak dini dan menghafal Al-Qur’an dasar.","Guru berkesan: Ust. Madhi · Favorit: Bahasa Arab")+I("03","Ponpes BinBaz 4 Wangon · SMP","2021 — 2024. Menjadi pengurus organisasi santri yang melatih kepemimpinan dan kerja sama tim.","Guru berkesan: Ust. Yusuf · Favorit: nahwu, shorof, tauhid")+I("04","Taisiru Ar Rahman · SMA/SMK","2024 — sekarang. Santri senior yang mengoordinasi kegiatan pondok dan mendalami keahlian digital secara mandiri.","Favorit: Bahasa Arab, IT, Nahwu")),
+/*6*/pg(H("04 · Siapa saya?","My personality")+PH("voli-malam.webp","Latihan voli malam","Latihan voli malam, kebersamaan yang membentuk karakter.","27%")+'<div class="cols">'+["Pendiam","Ramah","Kreatif","Humoris","Disiplin","Sabar","Percaya diri","Pemalu","Suka membantu","Suka bekerja sama"].map(function(t,i){return '<p class="tag"><b>'+pad(i+1)+'</b>'+t+'</p>'}).join("")+'</div><p class="k">Menurut saya</p><p>Saya pribadi yang <b>disiplin, berintegritas tinggi, dan cepat beradaptasi</b>. Latar belakang pesantren menempa ketahanan mental untuk tetap tenang di bawah tekanan dan menyelesaikan tanggung jawab secara amanah. Rasa ingin tahu yang besar membuat saya senang belajar hal baru secara otodidak, terutama teknologi dan desain.</p>'),
+/*7*/pg(H("05 · Apa yang saya sukai?","My hobbies")+PH("voli-bola.webp","Pemain voli memegang bola","Lapangan voli pondok, selepas maghrib · 2026.","24%")+'<div class="cols" style="grid-template-columns:repeat(3,1fr)">'+["Gaming","Drawing","Reading","Volleyball","Football","Photography","Travelling","Badminton","Mancing","Technology","Editing","Music"].map(function(t,i){return '<p class="tag"><b>'+pad(i+1)+'</b>'+t+'</p>'}).join("")+'</div><p class="k">Cerita hobi</p><p>Hobi utama saya adalah bermain bola voli dan olahraga tim lainnya. Di sana saya belajar membangun <b>komunikasi yang solid dan saling percaya</b> antar-pemain. Setiap pertandingan mengajarkan kerja sama, kecepatan mengambil keputusan, dan mental pantang menyerah.</p><p class="q">Di lapangan saya belajar bahwa tim yang baik bergerak seperti satu orang.</p>'),
+/*8*/pg(H("06 · Bakat saya","My talents")+'<p class="q">“Apa yang bisa saya lakukan dengan baik?”</p>'+PH("voli-net.webp","Turnamen voli malam","Turnamen voli antar-pondok, malam final.","27%")+I("01","Olahraga voli & kepemimpinan tim","Bakat fisik dan strategi dalam voli, serta mampu mengoordinasikan tim dengan komunikasi yang solid.")+I("02","Kreativitas visual","Mengolah ide menjadi karya visual dengan tools digital, dipelajari secara otodidak.")+I("03","Tahfidz & ketekunan mental","Menghafal Al-Qur’an dengan tajwid yang baik, melatih fokus, disiplin, dan daya ingat.")),
+/*9*/pg(H("07 · Karya saya","My creative world","Tiga karya yang paling menggambarkan cara saya berpikir: sederhana, jelas, dan rapi.")+PH("dashboard.webp","Dashboard manajemen pondok","Work 01 · Dashboard manajemen pondok","27%")+'<p><b>Desain infografis manajemen pondok.</b> Dashboard visual untuk mendata perkembangan santri, dibuat dengan Canva. Idenya menyederhanakan data angka menjadi grafik warna-warni yang mudah dipahami pengurus pesantren.</p><p class="k">Tools</p><h3>Canva</h3>'),
+/*10*/pg('<p class="k">Work 02</p><h2 style="font-size:2.1em">Poster otomotif klasik</h2>'+PH("porsche.webp","Poster Porsche 911 Reimagined","“911 Reimagined” · Photoshop, 2026","52%")+'<p>Poster bertema retro modern yang diedit di Photoshop. Prosesnya meliputi <b>crop objek mobil, color grading, dan penataan tipografi tebal</b> agar terlihat elegan dan eksklusif.</p><p class="k">Tools</p><h3>Adobe Photoshop</h3>'),
+/*11*/pg('<p class="k">Work 03 · Brochure</p><h2 style="font-size:2.1em">Brosur digital penjualan rumah</h2>'+PH("brosur.webp","Brosur Property for Sale","“Property for Sale” · Figma, 2026","24%")+'<p>Desain brosur promosi di Figma dengan <b>tata letak minimalis</b> dan kombinasi warna ungu-putih yang bersih, agar informasi fasilitas rumah terlihat jelas dan profesional.</p><p class="k">Tools</p><h3>Figma · Canva</h3><p class="k">Proses kerja</p><p>01 Riset & brief · 02 Sketsa & hierarki · 03 Eksekusi & revisi</p><div class="box"><p class="k">Prinsip kerja</p><p class="q">“Kalau informasinya rumit, tugas desainer adalah membuatnya terasa sederhana.”</p></div>'),
+/*12*/pg('<p class="k">08 · School life</p>'+PH("curug.webp","Perjalanan pondok ke Curug","Perjalanan pondok ke Curug, akhir semester.","36%")+'<h2>My school life</h2><p class="q">Kebersamaan dan rasa kekeluargaan yang erat antar-santri, tempat kami belajar, berjuang, dan bertumbuh bersama setiap hari.</p><p class="k">Kegiatan</p><p>Aktif di <b>ekstrakurikuler bola voli pondok</b> dan klub digital kreatif, antusias mengikuti class meeting dan pengabdian masyarakat yang melatih kepedulian sosial.</p><p class="k">Cerita ku</p><p>Momen paling berkesan: tim voli kami <b>memenangkan turnamen antar-pondok</b> setelah latihan keras berbulan-bulan. Dari sana saya belajar arti perjuangan, kekompakan, dan ketahanan mental.</p><p class="k" style="margin-top:auto">XI Taisiru Ar Rahman · OSTAR · Klub Digital Kreatif</p>'),
+/*13*/pg(H("09 · Orang-orang di sekitar saya","Friends & people")+PH("grup.webp","Kebersamaan bersama teman-teman","Salah satu momen kebersamaan, 2026.","36%")+I("01","Family","“Sistem pendukung terbesar yang selalu merestui dan mendoakan perjalanan saya di pesantren.”")+I("02","Best friends","“Keluarga kedua dalam suka dan duka: teman berjuang saat lelah menghafal, rekan kompak di lapangan voli.”")+I("03","Teachers","“Pelita yang tulus menuntun saya, memberi teladan akhlak, kesabaran, dan keikhlasan.”")+I("04","Someone who inspires me","“Sosok yang menyelaraskan kekuatan iman dengan kemajuan teknologi: santri juga bisa jadi inovator digital.”")+'<p class="q" style="margin-top:auto">Karakter dan kesuksesan kita hari ini dibentuk oleh ketulusan doa orang-orang hebat di sekitar kita.</p>'),
+/*14*/pg(H("10 · Prestasi & pengalaman","My achievements")+I("01","Juara lomba","Juara 2 Lomba Futsal · Turnamen Pondok · 2024")+I("02","Sertifikat","Lomba Tahfidz 2 Juz · Pondok Pesantren · 2025")+I("03","Prestasi olahraga","Juara 2 Futsal Antar Pelajar · Porseni Daerah · 2025")+I("04","Organisasi","Ketua Divisi Minat & Bakat · OSTAR · 2025")+I("05","Event / kegiatan","Panitia Pelaksana & Koordinator Lapangan · Mukhoyam Tarbawi · 2025")+I("06","Tahfidz","Sertifikasi hafalan 2 juz dengan tajwid · 2025")+I("07","Kepemimpinan","Santri senior & penggerak kegiatan pondok · 2024 — sekarang")+'<p class="q" style="margin-top:auto"><b style="font:700 2em var(--cond);color:var(--blue)">07</b> total prestasi & pengalaman. Setiap kompetisi adalah ruang belajar terbaik untuk membentuk mental pejuang.</p>'),
+/*15*/pg(H("11 · Apa yang saya kuasai?","My skills")+I("01","Design · Mahir","Photoshop, Canva, Figma, dan InDesign untuk poster, infografis, dan brosur digital.")+I("02","Computer · Menengah","Editing video, dasar coding, dan cepat mempelajari tools baru.")+I("03","English · Menengah","Memahami istilah teknis dan dokumentasi desain.")+I("04","Sport · Mahir","Voli dan futsal: koordinasi, strategi, dan mental bertanding.")+I("05","Communication · Menengah","Public speaking, koordinasi kepanitiaan, dan presentasi.")+I("06","Teamwork · Mahir","Kerja sama, amanah, dan disiplin, dibentuk oleh kehidupan pondok.")),
+/*16*/pg(H("12 · Prinsip yang saya pegang","My values","Enam nilai yang saya bawa dari pondok ke ruang kerja.")+'<div class="g2">'+[["01","Honesty","Berani mengatakan yang benar, meski tidak populer."],["02","Discipline","Waktu adalah amanah, dijaga, bukan ditunda."],["03","Responsibility","Menyelesaikan apa yang dimulai, sampai tuntas."],["04","Respect","Mendengar dulu, bicara kemudian."],["05","Kindness","Membantu tanpa diminta dan tanpa diingat."],["06","Hard work","Latihan kecil setiap hari mengalahkan semangat sesaat."]].map(function(v){return '<div><p class="k">'+v[0]+'</p><h3>'+v[1]+'</h3><p>'+v[2]+'</p></div>'}).join("")+'</div><div class="box"><p class="q">“Nilai adalah yang tetap saya lakukan ketika tidak ada yang melihat.”</p></div>'),
+/*17*/pg(H("13 · Things I love","My favorites")+'<div class="g2">'+[["Food","Sate ayam dan masakan rumahan"],["Song","Murattal, lebih sering mendengar Al-Qur’an daripada lagu"],["Movie","Avengers dan Negeri 5 Menara"],["Book","Negeri 5 Menara"],["Sport","Bola voli, sepak bola, dan futsal"],["Game","Mobile Legends dan Free Fire"],["Color","Hijau tua dan biru navy"],["Place","Masjid dan sudut perpustakaan pondok"],["Person","Keluarga dan ustaz pembimbing"],["App","Photoshop, InDesign, Canva, Figma, Instagram"]].map(function(v){return G("Favorite "+v[0],v[1])}).join("")+'</div><div class="box"><p class="k">One more thing</p><p class="q">Hal yang paling saya sukai bukan benda, tapi rasa tenang setelah menyelesaikan tugas dengan baik.</p></div>'),
+/*18*/pg(H("14 · Cita-cita & masa depan","My dream<br>& future")+I("01","My dream","Menjadi pribadi yang bermanfaat bagi keluarga dan masyarakat, hafidz, programmer, dan UI designer profesional.")+I("02","Why?","Ingin membuktikan bahwa santri bisa bersaing di dunia teknologi modern dan menciptakan solusi digital yang bermanfaat.")+I("03","My plan","Belajar coding dan desain secara rutin, rajin berlatih, dan mengikuti kursus daring.")+I("04","My future","Lima sampai sepuluh tahun lagi: mendirikan agensi digital kreatif sendiri atau bekerja di perusahaan teknologi terkemuka, insya Allah.")+'<p class="k">Profesi impian</p><h3>Programmer · Designer · Teacher · Entrepreneur · Pilot</h3><div class="box"><p class="k">Insya Allah</p><p class="q">Satu langkah kecil setiap hari, sepuluh tahun lagi jadi besar.</p></div>'),
+/*19*/pg('<p class="k">My final message</p><p class="big">Keep learning,<br>keep growing.<br><span style="color:var(--blue)">Keep dreaming.</span></p><p class="q">Terima kasih sudah membaca. Ini baru awal, dan saya sedang menuju ke sana.</p><p class="k" style="margin-top:auto">Ada pertanyaan, ide, atau mau menyapa?</p><div class="row"><a class="btn" href="mailto:ukaabtabs@gmail.com">Email</a><a class="btn" href="https://www.instagram.com/uukays" target="_blank" rel="noopener">Instagram @uukays</a></div>')
+];
+var book=document.getElementById("book"),scrollEl=document.getElementById("scroll"),countEl=document.getElementById("count"),leaves=[],L=1,single=false;
+function pn(i){return i>0?'<span class="pn">'+pad(i)+'</span>':""}
+function mk(f,b,i){var l=document.createElement("div");l.className="leaf";
+ l.innerHTML='<div class="face front paper">'+f+pn(i)+'<i class="sh"></i></div>'+(b?'<div class="face back paper">'+b+pn(i+1)+'<i class="sh"></i></div>':"");return l}
+function build(){single=innerWidth<760;book.className="book"+(single?" single":"");
+ book.innerHTML='<div class="end"><p class="k">Personal Profile 2026</p><h2>UKASYAH</h2><p class="k">Kelas XI · Taisiru Ar Rahman</p><p class="k">Purbalingga, Jawa Tengah, Indonesia</p></div>';
+ leaves=[];if(single)P.forEach(function(h,i){leaves.push(mk(h,"",i))});else for(var i=0;i<P.length;i+=2)leaves.push(mk(P[i],P[i+1],i));
+ leaves.forEach(function(l){book.appendChild(l)});L=leaves.length;scrollEl.style.height=(L*55+100)+"svh";update()}
+function max(){return Math.max(1,scrollEl.offsetHeight-innerHeight)}
+function update(){var t=Math.min(L,Math.max(0,scrollY/max()*L));
+ leaves.forEach(function(l,i){var a=Math.min(1,Math.max(0,t-i)),e=a<.5?2*a*a:1-Math.pow(-2*a+2,2)/2;
+  l.style.transform="rotateY("+(-180*e)+"deg)";l.style.setProperty("--a",e);l.style.zIndex=e>.5?i+1:L-i+1});
+ var w=book.offsetWidth/(single?1:2);book.style.transform=single?"":"translateX("+(-w/2*(1-Math.min(1,t)))+"px)";
+ countEl.textContent=pad(Math.round(t))+" / "+pad(L)}
+function go(p){var f=single?p:Math.ceil(p/2);scrollTo({top:f/L*max(),behavior:"smooth"})}
+document.addEventListener("click",function(e){var a=e.target.closest("[data-go]");if(a){e.preventDefault();go(+a.dataset.go)}});
+addEventListener("keydown",function(e){var t=scrollY/max()*L,n=null;
+ if(/Arrow(Right|Down)/.test(e.key))n=Math.floor(t+.01)+1;if(/Arrow(Left|Up)/.test(e.key))n=Math.ceil(t-.01)-1;
+ if(n!==null){e.preventDefault();scrollTo({top:Math.min(L,Math.max(0,n))/L*max(),behavior:"smooth"})}});
+var tick=false;addEventListener("scroll",function(){if(!tick){tick=true;requestAnimationFrame(function(){update();tick=false})}},{passive:true});
+var was=innerWidth<760;addEventListener("resize",function(){var s=innerWidth<760;if(s!==was){was=s;build()}else update()});
+function clock(){document.getElementById("clock").textContent="WIB "+new Date().toLocaleTimeString("id-ID",{timeZone:"Asia/Jakarta",hour:"2-digit",minute:"2-digit"}).replace(".",":")}
+clock();setInterval(clock,30000);build();
+})();
+</script>
 </body>
 </html>
