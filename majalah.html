@@ -125,12 +125,14 @@ h2,.cover h1{--d:3}.big{--d:3.5}.box{--d:2.6}.btn{--d:2.2}.fg{--d:1.4}.pn{--d:.5
 .sound-toggle:hover,.sound-toggle[aria-pressed="true"]{background:#d65a35;border-color:#d65a35}
 .sound-toggle:disabled{opacity:.55;cursor:not-allowed}
 @media(max-width:759px){.sound-toggle{font-size:9px;padding:.48em .64em;letter-spacing:.08em}}
+
+.photo-viewer{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(5,15,20,.94);backdrop-filter:blur(12px)}.photo-viewer.open{display:flex}.photo-viewer img{display:block;max-width:min(94vw,1200px);max-height:82vh;width:auto;height:auto;object-fit:contain;box-shadow:0 20px 70px rgba(0,0,0,.45)}.photo-viewer .viewer-close{position:absolute;top:max(18px,env(safe-area-inset-top));left:max(18px,env(safe-area-inset-left));display:inline-flex;align-items:center;gap:9px;padding:12px 17px;border:1px solid rgba(255,255,255,.4);border-radius:999px;background:rgba(15,35,43,.8);color:#fff;font:600 12px var(--cond);letter-spacing:.12em;cursor:pointer}.photo-viewer .viewer-close:hover{background:#d65a35;border-color:#d65a35}.photo-viewer .viewer-caption{position:absolute;bottom:max(18px,env(safe-area-inset-bottom));left:16px;right:16px;text-align:center;color:#fff;font:500 12px var(--body)}body.viewer-open{overflow:hidden}@media(max-width:600px){.photo-viewer{padding:12px}.photo-viewer img{max-width:96vw;max-height:78vh}.photo-viewer .viewer-close{font-size:11px;padding:10px 13px}}
 </style>
 </head>
 <body>
 <div class="bar top"><a href="#" data-go="0">Ukasyah<b>.</b></a><button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false" title="Aktifkan efek suara membalik halaman"><span id="soundText">SOUND OFF</span></button><a class="portfolio-entry" href="karya.html" aria-label="Buka studi kasus karya">Karya ↗</a><span class="hide-m">Personal Profile Magazine · Vol. 01 / 2026</span><span id="clock">WIB</span></div>
 <main class="scroll" id="scroll"><div class="stage"><div class="book" id="book"></div></div></main>
-<div class="bar bot"><span>Scroll untuk membalik halaman</span><span id="count">00 / 00</span></div>
+<div class="bar bot"><span>Scroll untuk membalik halaman</span><span id="count">00 / 00</span></div>\n<div class="photo-viewer" id="photoViewer" role="dialog" aria-modal="true" aria-label="Foto"><button class="viewer-close" id="viewerClose" type="button">← KEMBALI KE HALAMAN</button><img id="viewerImage" alt=""><div class="viewer-caption" id="viewerCaption"></div></div>
 <script>
 (function(){
 var E=encodeURI,pad=function(n){return String(n).padStart(2,"0")};
@@ -138,7 +140,7 @@ var D="";
 function H(k,t,s){return '<p class="k">'+k+'</p><h2>'+t+'</h2>'+(s?'<p class="q">'+s+'</p>':"")}
 function I(n,t,d,x){return '<div class="it"><b>'+n+'</b><div><h3>'+t+'</h3>'+(d?'<p>'+d+'</p>':"")+(x?'<p class="s">'+x+'</p>':"")+'</div></div>'}
 function G(l,v){return '<div><p class="k">'+l+'</p><h3>'+v+'</h3></div>'}
-function PH(f,alt,cap,h){return '<figure class="fg" style="--ph:'+h+'"><a class="ph" href="'+E(D+f)+'" target="_blank" rel="noopener" aria-label="Buka foto: '+alt+'"><img loading="lazy" src="'+E(D+f)+'" alt="'+alt+'"></a><figcaption>'+cap+'</figcaption></figure>'}
+function PH(f,alt,cap,h){return '<figure class="fg" style="--ph:'+h+'"><a class="ph" href="'+E(D+f)+'" data-photo="'+E(D+f)+'" data-alt="'+alt+'" aria-label="Lihat foto: '+alt+'"><img loading="lazy" src="'+E(D+f)+'" alt="'+alt+'"></a><figcaption>'+cap+'</figcaption></figure>'}
 function pg(c){return '<div class="pg">'+c+'</div>'}
 var toc=[["Who am I",2],["My story",4],["My education",5],["Personality",6],["My hobbies",7],["My talents",8],["Creative world",9],["School life",12],["Friends & people",13],["Achievements",14],["My skills",15],["My values",16],["My favorites",17],["Dream & future",18]];
 var P=[
@@ -227,7 +229,12 @@ soundToggle.addEventListener("click",function(){
  }
 });
 
-function pn(i){return i>0?'<span class="pn">'+pad(i)+'</span>':""}
+
+var photoViewer=document.getElementById("photoViewer"),viewerImage=document.getElementById("viewerImage"),viewerCaption=document.getElementById("viewerCaption"),viewerClose=document.getElementById("viewerClose"),lastPhotoFocus=null;
+function closePhoto(){photoViewer.classList.remove("open");document.body.classList.remove("viewer-open");viewerImage.removeAttribute("src");if(lastPhotoFocus)lastPhotoFocus.focus();}
+document.addEventListener("click",function(e){var link=e.target.closest("a[data-photo]");if(link){e.preventDefault();lastPhotoFocus=link;viewerImage.src=link.getAttribute("data-photo");viewerImage.alt=link.getAttribute("data-alt")||"Foto";viewerCaption.textContent=link.getAttribute("data-alt")||" ";photoViewer.classList.add("open");document.body.classList.add("viewer-open");viewerClose.focus();}});
+viewerClose.addEventListener("click",closePhoto);photoViewer.addEventListener("click",function(e){if(e.target===photoViewer)closePhoto();});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&photoViewer.classList.contains("open"))closePhoto();});
+\nfunction pn(i){return i>0?'<span class="pn">'+pad(i)+'</span>':""}
 function mk(f,b,i){var l=document.createElement("div");l.className="leaf";
  l.innerHTML='<div class="face front paper">'+f+pn(i)+'<i class="sh"></i></div>'+(b?'<div class="face back paper">'+b+pn(i+1)+'<i class="sh"></i></div>':"");return l}
 function build(){single=innerWidth<760;book.className="book"+(single?" single":"");
