@@ -194,21 +194,24 @@ function playPageTurnSound(){
  var now=pageAudio.currentTime;
  if(now-lastSfxAt<.075)return;
  lastSfxAt=now;
- function rustle(startDelay,duration,startFreq,endFreq,volume,q){
-  var start=now+startDelay,source=pageAudio.createBufferSource(),filter=pageAudio.createBiquadFilter(),gain=pageAudio.createGain();
-  source.buffer=paperNoise;
-  filter.type="bandpass";filter.Q.setValueAtTime(q,start);
-  filter.frequency.setValueAtTime(startFreq,start);
-  filter.frequency.exponentialRampToValueAtTime(endFreq,start+duration);
-  gain.gain.setValueAtTime(.0001,start);
-  gain.gain.linearRampToValueAtTime(volume,start+.009);
-  gain.gain.exponentialRampToValueAtTime(.0001,start+duration);
-  source.connect(filter);filter.connect(gain);gain.connect(pageAudio.destination);
-  source.start(start,0,duration);source.stop(start+duration+.015);
- }
- /* Dua lapis noise terfilter untuk bunyi kertas yang singkat: "srek". */
- rustle(0,.19,3600,850,.115,.75);
- rustle(.018,.13,7200,2100,.035,.9);
+ /* Satu sapuan noise dengan nada turun: efek kertas "sreeek". */
+ var duration=.24;
+ var source=pageAudio.createBufferSource();
+ var filter=pageAudio.createBiquadFilter();
+ var gain=pageAudio.createGain();
+ source.buffer=paperNoise;
+ filter.type="bandpass";
+ filter.Q.setValueAtTime(.82,now);
+ filter.frequency.setValueAtTime(4200,now);
+ filter.frequency.exponentialRampToValueAtTime(680,now+duration);
+ gain.gain.setValueAtTime(.0001,now);
+ gain.gain.linearRampToValueAtTime(.12,now+.014);
+ gain.gain.exponentialRampToValueAtTime(.0001,now+duration);
+ source.connect(filter);
+ filter.connect(gain);
+ gain.connect(pageAudio.destination);
+ source.start(now,0,duration);
+ source.stop(now+duration+.015);
 }
 soundToggle.addEventListener("click",function(){
  if(soundEnabled){
