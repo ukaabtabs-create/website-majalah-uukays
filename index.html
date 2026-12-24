@@ -159,11 +159,36 @@ html{background:var(--desk)}
 .sound-toggle:hover,.sound-toggle[aria-pressed="true"]{background:#d65a35;border-color:#d65a35}
 .sound-toggle:disabled{opacity:.55;cursor:not-allowed}
 @media(max-width:759px){.sound-toggle{font-size:9px;padding:.48em .64em;letter-spacing:.08em}}
+/* Full-screen photo viewer with a return-to-magazine action */
+.photo-viewer[hidden]{display:none!important}
+.photo-viewer{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:calc(1rem + env(safe-area-inset-top,0px)) clamp(1rem,3vw,3rem) calc(1rem + env(safe-area-inset-bottom,0px));background:rgba(8,19,27,.97);color:#fffaf1}
+.photo-viewer__top,.photo-viewer__actions{width:min(100%,1400px);display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.photo-viewer__top span{font:600 11px var(--cond);letter-spacing:.2em;text-transform:uppercase;color:#f4dcae}
+.photo-viewer__stage{flex:1;min-height:0;width:100%;display:grid;place-items:center}
+.photo-viewer__image{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;box-shadow:0 22px 60px rgba(0,0,0,.42);border-radius:4px}
+.photo-viewer__caption{max-width:min(90vw,850px);font:italic 1rem/1.4 var(--serif);text-align:center;color:rgba(255,250,241,.82)}
+.photo-viewer button{appearance:none;border:1px solid rgba(255,255,255,.32);border-radius:999px;padding:.8rem 1.1rem;background:rgba(255,255,255,.08);color:#fffaf1;font:600 12px var(--cond);letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.photo-viewer button:focus-visible{outline:3px solid #f4dcae;outline-offset:3px}
+.photo-viewer__return{background:#d65a35!important;border-color:#d65a35!important}
+.photo-viewer__return:hover{background:#b94728!important}
+@media(max-width:600px){.photo-viewer{gap:.8rem}.photo-viewer__image{max-height:100%}.photo-viewer__caption{font-size:.9rem}.photo-viewer button{font-size:11px;padding:.75rem .95rem}}
+@media(prefers-reduced-motion:reduce){.photo-viewer button{transition:none}}
 </style>
 </head>
 <body>
 <div class="bar top"><a href="#" data-go="0">Ukasyah<b>.</b></a><button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true" title="Matikan efek suara membalik halaman"><span id="soundText">SOUND ON</span></button><a class="portfolio-entry" href="karya.html" aria-label="Buka studi kasus karya">Karya ↗</a><span class="hide-m">Personal Profile Magazine · Vol. 01 / 2026</span><span id="clock">WIB</span></div>
 <audio id="pageTurnAudio" preload="auto" src="assets/page-turn.mp3"></audio>
+<section class="photo-viewer" id="photoViewer" hidden role="dialog" aria-modal="true" aria-labelledby="photoViewerTitle">
+ <div class="photo-viewer__top">
+  <span id="photoViewerTitle">Foto dari majalah</span>
+  <button type="button" id="photoViewerClose" aria-label="Tutup tampilan foto">Tutup ✕</button>
+ </div>
+ <div class="photo-viewer__stage"><img class="photo-viewer__image" id="photoViewerImage" alt=""></div>
+ <p class="photo-viewer__caption" id="photoViewerCaption"></p>
+ <div class="photo-viewer__actions">
+  <button class="photo-viewer__return" type="button" id="photoViewerReturn">↩ Kembali ke halaman majalah</button>
+ </div>
+</section>
 <main class="scroll" id="scroll"><div class="stage"><div class="book" id="book"></div></div></main>
 <div class="bar bot"><span>Scroll untuk membalik halaman</span><span id="count">00 / 00</span></div>
 <script>
@@ -173,7 +198,7 @@ var D="";
 function H(k,t,s){return '<p class="k">'+k+'</p><h2>'+t+'</h2>'+(s?'<p class="q">'+s+'</p>':"")}
 function I(n,t,d,x){return '<div class="it"><b>'+n+'</b><div><h3>'+t+'</h3>'+(d?'<p>'+d+'</p>':"")+(x?'<p class="s">'+x+'</p>':"")+'</div></div>'}
 function G(l,v){return '<div><p class="k">'+l+'</p><h3>'+v+'</h3></div>'}
-function PH(f,alt,cap,h){return '<figure class="fg" style="--ph:'+h+'"><a class="ph" href="'+E(D+f)+'" target="_blank" rel="noopener" aria-label="Buka foto: '+alt+'"><img loading="lazy" src="'+E(D+f)+'" alt="'+alt+'"></a><figcaption>'+cap+'</figcaption></figure>'}
+function PH(f,alt,cap,h){return '<figure class="fg" style="--ph:'+h+'"><a class="ph" href="'+E(D+f)+'" data-photo-viewer aria-label="Lihat foto: '+alt+'"><img loading="lazy" src="'+E(D+f)+'" alt="'+alt+'"></a><figcaption>'+cap+'</figcaption></figure>'}
 function pg(c){return '<div class="pg">'+c+'</div>'}
 var toc=[["Who am I",2],["My story",4],["My education",5],["Personality",6],["My hobbies",7],["My talents",8],["Creative world",9],["School life",12],["Friends & people",13],["Achievements",14],["My skills",15],["My values",16],["My favorites",17],["Dream & future",18]];
 var P=[
@@ -198,6 +223,33 @@ var P=[
 /*18*/pg(H("14 · Cita-cita & masa depan","My dream<br>& future")+I("01","My dream","Menjadi pribadi yang bermanfaat bagi keluarga dan masyarakat, hafidz, programmer, dan UI designer profesional.")+I("02","Why?","Ingin membuktikan bahwa santri bisa bersaing di dunia teknologi modern dan menciptakan solusi digital yang bermanfaat.")+I("03","My plan","Belajar coding dan desain secara rutin, rajin berlatih, dan mengikuti kursus daring.")+I("04","My future","Lima sampai sepuluh tahun lagi: mendirikan agensi digital kreatif sendiri atau bekerja di perusahaan teknologi terkemuka, insya Allah.")+'<p class="k">Profesi impian</p><h3>Programmer · Designer · Teacher · Entrepreneur · Pilot</h3><div class="box"><p class="k">Insya Allah</p><p class="q">Satu langkah kecil setiap hari, sepuluh tahun lagi jadi besar.</p></div>'),
 /*19*/pg('<p class="k">My final message</p><p class="big">Keep learning,<br>keep growing.<br><span style="color:var(--blue)">Keep dreaming.</span></p><p class="q">Terima kasih sudah membaca. Ini baru awal, dan saya sedang menuju ke sana.</p><p class="k" style="margin-top:auto">Ada pertanyaan, ide, atau mau menyapa?</p><div class="row"><a class="btn" href="mailto:ukaabtabs@gmail.com">Email</a><a class="btn" href="https://www.instagram.com/uukays" target="_blank" rel="noopener">Instagram @uukays</a></div>')
 ];
+var photoViewer=document.getElementById("photoViewer"),photoViewerImage=document.getElementById("photoViewerImage"),photoViewerCaption=document.getElementById("photoViewerCaption"),photoViewerClose=document.getElementById("photoViewerClose"),photoViewerReturn=document.getElementById("photoViewerReturn"),lastPhotoTrigger=null,photoScrollPosition=0;
+function openPhoto(link){
+ var image=link.querySelector("img");if(!image)return;
+ lastPhotoTrigger=link;photoScrollPosition=window.scrollY;
+ photoViewerImage.src=image.currentSrc||image.src||link.href;
+ photoViewerImage.alt=image.alt||"Foto dari majalah";
+ var caption=link.parentElement.querySelector("figcaption");
+ photoViewerCaption.textContent=caption?caption.textContent:image.alt||"";
+ photoViewer.hidden=false;
+ document.documentElement.style.overflow="hidden";
+ photoViewerReturn.focus();
+}
+function closePhoto(){
+ if(photoViewer.hidden)return;
+ photoViewer.hidden=true;
+ photoViewerImage.removeAttribute("src");
+ document.documentElement.style.overflow="";
+ var oldBehavior=document.documentElement.style.scrollBehavior;
+ document.documentElement.style.scrollBehavior="auto";
+ window.scrollTo(0,photoScrollPosition);
+ document.documentElement.style.scrollBehavior=oldBehavior;
+ if(lastPhotoTrigger&&lastPhotoTrigger.focus)lastPhotoTrigger.focus({preventScroll:true});
+ lastPhotoTrigger=null;
+}
+photoViewerClose.addEventListener("click",closePhoto);
+photoViewerReturn.addEventListener("click",closePhoto);
+photoViewer.addEventListener("click",function(e){if(e.target===photoViewer)closePhoto();});
 var book=document.getElementById("book"),scrollEl=document.getElementById("scroll"),countEl=document.getElementById("count"),leaves=[],L=1,single=false;
 var soundToggle=document.getElementById("soundToggle"),soundText=document.getElementById("soundText");
 var soundEnabled=true,pageAudio=document.getElementById("pageTurnAudio"),lastTurningLeaf=null,pendingPageSound=false;
@@ -253,8 +305,8 @@ function update(silent){var t=Math.min(L,Math.max(0,scrollY/max()*L));var pagePr
  var w=book.offsetWidth/(single?1:2);book.style.transform=single?"":"translateX("+(-w/2*(1-Math.min(1,t)))+"px)";
  countEl.textContent=pad(Math.round(t))+" / "+pad(L)}
 function go(p){var f=single?p:Math.ceil(p/2);scrollTo({top:f/L*max(),behavior:"smooth"})}
-document.addEventListener("click",function(e){var a=e.target.closest("[data-go]");if(a){e.preventDefault();go(+a.dataset.go)}});
-addEventListener("keydown",function(e){var t=scrollY/max()*L,n=null;
+document.addEventListener("click",function(e){var photo=e.target.closest("[data-photo-viewer]");if(photo){e.preventDefault();openPhoto(photo);return;}var a=e.target.closest("[data-go]");if(a){e.preventDefault();go(+a.dataset.go)}});
+addEventListener("keydown",function(e){if(!photoViewer.hidden){if(e.key==="Escape"){e.preventDefault();closePhoto();}else if(e.key==="Tab"){if(e.shiftKey&&document.activeElement===photoViewerClose){e.preventDefault();photoViewerReturn.focus();}else if(!e.shiftKey&&document.activeElement===photoViewerReturn){e.preventDefault();photoViewerClose.focus();}}return;}var t=scrollY/max()*L,n=null;
  if(/Arrow(Right|Down)/.test(e.key))n=Math.floor(t+.01)+1;if(/Arrow(Left|Up)/.test(e.key))n=Math.ceil(t-.01)-1;
  if(n!==null){e.preventDefault();scrollTo({top:Math.min(L,Math.max(0,n))/L*max(),behavior:"smooth"})}});
 var tick=false;addEventListener("scroll",function(){if(!tick){tick=true;requestAnimationFrame(function(){update();tick=false})}},{passive:true});
