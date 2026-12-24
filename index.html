@@ -372,7 +372,7 @@ addEventListener("keydown",function(e){if(!photoViewer.hidden){if(e.key==="Escap
  if(/Arrow(Right|Down)/.test(e.key))n=Math.floor(t+.01)+1;if(/Arrow(Left|Up)/.test(e.key))n=Math.ceil(t-.01)-1;
  if(n!==null){e.preventDefault();scrollTo({top:Math.min(L,Math.max(0,n))/L*max(),behavior:"smooth"})}});
 var tick=false;addEventListener("scroll",function(){if(!tick){tick=true;requestAnimationFrame(function(){update();tick=false})}},{passive:true});
-var was=innerWidth<820;addEventListener("resize",function(){var s=innerWidth<760;if(s!==was){was=s;build()}else update(true)});
+var was=innerWidth<820;addEventListener("resize",function(){var s=innerWidth<820;if(s!==was){was=s;build()}else update(true)});
 function clock(){document.getElementById("clock").textContent="WIB "+new Date().toLocaleTimeString("id-ID",{timeZone:"Asia/Jakarta",hour:"2-digit",minute:"2-digit"}).replace(".",":")}
 clock();setInterval(clock,30000);build();
 })();
