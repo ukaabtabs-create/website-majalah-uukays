@@ -153,16 +153,16 @@ html{background:var(--desk)}
 .end:after{content:"VOL. 01  /  2026     •     @UUKAYS";font:600 .62em var(--cond);letter-spacing:.2em;color:rgba(255,255,255,.8);margin-top:1.3em}
 @media(prefers-reduced-motion:reduce){.ph img{transition:none}}
 
-</style>
+.bar.top .portfolio-entry{pointer-events:auto;color:#fff4e4;text-decoration:none;padding:.52em .85em;border:1px solid rgba(255,255,255,.34);border-radius:2em;background:rgba(16,28,39,.38);letter-spacing:.12em;backdrop-filter:blur(8px)}.bar.top .portfolio-entry:hover{background:#d65a35;border-color:#d65a35}@media(max-width:759px){.bar.top .portfolio-entry{font-size:9px;padding:.48em .7em}}</style>
 </head>
 <body>
-<div class="bar top"><a href="#" data-go="0">Ukasyah<b>.</b></a><span class="hide-m">Personal Profile Magazine · Vol. 01 / 2026</span><span id="clock">WIB</span></div>
+<div class="bar top"><a href="#" data-go="0">Ukasyah<b>.</b></a><a class="portfolio-entry" href="karya.html" aria-label="Buka studi kasus karya">Karya ↗</a><span class="hide-m">Personal Profile Magazine · Vol. 01 / 2026</span><span id="clock">WIB</span></div>
 <main class="scroll" id="scroll"><div class="stage"><div class="book" id="book"></div></div></main>
 <div class="bar bot"><span>Scroll untuk membalik halaman</span><span id="count">00 / 00</span></div>
 <script>
 (function(){
 var E=encodeURI,pad=function(n){return String(n).padStart(2,"0")};
-var D="assets/magazine/";
+var D="";
 function H(k,t,s){return '<p class="k">'+k+'</p><h2>'+t+'</h2>'+(s?'<p class="q">'+s+'</p>':"")}
 function I(n,t,d,x){return '<div class="it"><b>'+n+'</b><div><h3>'+t+'</h3>'+(d?'<p>'+d+'</p>':"")+(x?'<p class="s">'+x+'</p>':"")+'</div></div>'}
 function G(l,v){return '<div><p class="k">'+l+'</p><h3>'+v+'</h3></div>'}

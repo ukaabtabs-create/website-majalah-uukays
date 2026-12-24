@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#102d38">
+  <title>Karya & Studi Kasus — UKAABTABS</title>
+  <meta name="description" content="Tiga studi kasus eksplorasi desain Ukasyah: dashboard analitik penjualan, poster konsep Porsche 911, dan brosur promosi properti.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Karya & Studi Kasus — UKAABTABS">
+  <meta property="og:description" content="Tujuan, keputusan visual, hasil, dan evaluasi dari tiga eksplorasi desain.">
+  <meta property="og:image" content="https://ukaabtabs-create.github.io/website-majalah-uukays/dashboard.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --ink:#172b34;--navy:#102d38;--navy2:#174450;--teal:#24636a;
+      --accent:#e7835d;--cream:#f5f1e8;--paper:#fffdf8;--muted:#66747a;
+      --line:rgba(23,43,52,.14);--display:"Barlow Condensed","Arial Narrow",sans-serif;
+      --body:"DM Sans",Arial,sans-serif;--width:1160px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:90px;background:var(--cream)}
+    body{margin:0;color:var(--ink);font-family:var(--body);-webkit-font-smoothing:antialiased}
+    a{color:inherit}
+    img{display:block;max-width:100%}
+    .container{width:min(var(--width),calc(100% - 48px));margin-inline:auto}
+    .skip{position:fixed;z-index:200;left:14px;top:12px;padding:12px 16px;background:white;color:var(--ink);border-radius:8px;transform:translateY(-160%);font-weight:700}
+    .skip:focus{transform:translateY(0)}
+    :focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+    .header{position:sticky;top:0;z-index:100;background:rgba(245,241,232,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+    .nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;gap:10px;align-items:center;text-decoration:none}
+    .brand-mark{width:40px;height:40px;display:grid;place-items:center;background:var(--navy);color:#fff;border-radius:12px;font:800 24px var(--display)}
+    .brand-text{display:grid;gap:2px}
+    .brand-text strong{font:700 19px var(--display);letter-spacing:.1em}
+    .brand-text small{font-size:8px;letter-spacing:.18em;color:var(--muted);font-weight:700}
+    .nav-links{display:flex;align-items:center;gap:22px}
+    .nav-links a{font-size:11px;font-weight:700;text-decoration:none;color:#53636a}
+    .nav-links a:hover{color:var(--accent)}
+    .nav-links .back-link{padding:11px 16px;border-radius:999px;background:var(--navy);color:white}
+    .hero{position:relative;overflow:hidden;padding:90px 0 76px;background:var(--navy);color:var(--cream)}
+    .hero:before,.hero:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.08);border-radius:50%;pointer-events:none}
+    .hero:before{width:600px;height:600px;right:-220px;top:-370px}
+    .hero:after{width:420px;height:420px;right:-130px;top:-280px}
+    .hero-inner{position:relative;z-index:1;max-width:850px}
+    .eyebrow,.section-kicker{display:flex;align-items:center;gap:10px;margin:0 0 18px;color:#eab28f;font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+    .eyebrow:before,.section-kicker:before{content:"";width:26px;height:2px;background:var(--accent)}
+    h1,h2,h3,p{margin-top:0}
+    .hero h1{max-width:850px;margin:0;font:800 clamp(54px,8vw,100px)/.86 var(--display);letter-spacing:-.025em;text-transform:uppercase}
+    .hero h1 span{color:var(--accent)}
+    .hero-copy{max-width:680px;margin:26px 0 0;color:#c8d4d5;font-size:14px;line-height:1.9}
+    .hero-meta{display:flex;flex-wrap:wrap;gap:9px;margin-top:28px}
+    .hero-meta span{padding:8px 11px;border:1px solid rgba(255,255,255,.18);border-radius:999px;color:#d3dddd;font-size:9px;font-weight:700;letter-spacing:.08em}
+    .intro-note{padding:22px 0;background:#e9e3d7;border-bottom:1px solid var(--line)}
+    .intro-note p{max-width:960px;margin:0;color:#53636a;font-size:11px;line-height:1.8}
+    .intro-note strong{color:var(--ink)}
+    .case-section{padding:94px 0;background:var(--paper);border-bottom:1px solid var(--line)}
+    .case-section.alt{background:var(--cream)}
+    .case-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:25px;margin-bottom:34px}
+    .case-index{display:block;margin-bottom:12px;color:var(--teal);font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+    .case-heading h2{max-width:740px;margin:0;font:700 clamp(42px,5.5vw,68px)/.9 var(--display);letter-spacing:-.02em;text-transform:uppercase}
+    .case-heading h2 span{color:var(--accent)}
+    .tool{flex:none;padding:9px 13px;border:1px solid var(--line);border-radius:999px;color:#52646b;font-size:10px;font-weight:800}
+    .case-grid{display:grid;grid-template-columns:1.03fr .97fr;gap:44px;align-items:start}
+    .visual{margin:0;overflow:hidden;border:1px solid var(--line);border-radius:18px;background:#17242a;box-shadow:0 20px 45px rgba(23,43,52,.08)}
+    .visual img{width:100%;height:auto;max-height:660px;object-fit:contain}
+    .visual figcaption{padding:12px 16px;background:#fffdf8;color:var(--muted);font-size:10px;line-height:1.65}
+    .visual.poster{background:#222}
+    .visual.brochure{background:#e5e0dd}
+    .summary{display:grid;gap:15px}
+    .info-block{padding:20px 22px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.68)}
+    .info-block h3{margin:0 0 8px;color:var(--teal);font:700 22px/1 var(--display);letter-spacing:.04em;text-transform:uppercase}
+    .info-block p{margin:0;color:#5c6b70;font-size:12px;line-height:1.85}
+    .decision-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:32px}
+    .decision{padding:20px;border-top:2px solid var(--accent);background:#f4f0e7}
+    .decision small{display:block;margin-bottom:10px;color:var(--teal);font-size:9px;font-weight:800;letter-spacing:.16em}
+    .decision h3{margin:0 0 8px;font:700 23px/.95 var(--display);text-transform:uppercase}
+    .decision p{margin:0;color:#657278;font-size:11px;line-height:1.75}
+    .result-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+    .result{padding:19px 21px;border-radius:14px;background:var(--navy);color:var(--cream)}
+    .result.warning{background:#f0e2d7;color:var(--ink)}
+    .result strong{display:block;margin-bottom:7px;font:700 22px var(--display);text-transform:uppercase}
+    .result p{margin:0;color:inherit;opacity:.84;font-size:11px;line-height:1.8}
+    .process-note{margin-top:24px;padding:16px 18px;border-left:3px solid var(--accent);background:#eee9df;color:#59676d;font-size:10px;line-height:1.8}
+    .closing{padding:86px 0;background:var(--navy);color:var(--cream)}
+    .closing h2{max-width:720px;margin:0;font:700 clamp(42px,5.5vw,66px)/.92 var(--display);text-transform:uppercase}
+    .closing h2 span{color:var(--accent)}
+    .closing p{max-width:650px;margin:19px 0 0;color:#c2d0d1;font-size:13px;line-height:1.9}
+    .closing-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+    .button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:999px;text-decoration:none;font-size:11px;font-weight:800}
+    .button.primary{background:var(--accent);color:white}
+    .button.secondary{border:1px solid rgba(255,255,255,.3);color:var(--cream)}
+    .footer{padding:23px 0;background:#0b222b;color:#b7c4c5}
+    .footer-inner{display:flex;justify-content:space-between;align-items:center;gap:16px}
+    .footer-inner strong{font:700 19px var(--display);letter-spacing:.12em;color:white}
+    .footer-inner span{font-size:10px}
+    @media(max-width:900px){
+      .case-grid{gap:26px}
+      .case-heading{align-items:flex-start;flex-direction:column}
+      .tool{align-self:flex-start}
+    }
+    @media(max-width:700px){
+      html{scroll-padding-top:75px}
+      .container{width:calc(100% - 32px)}
+      .nav{min-height:68px}
+      .nav-links{gap:12px}
+      .nav-links a:not(.back-link){display:none}
+      .nav-links .back-link{font-size:10px;padding:10px 13px}
+      .hero{padding:68px 0 58px}
+      .hero h1{font-size:clamp(56px,14vw,82px)}
+      .hero-copy{font-size:13px}
+      .case-section{padding:70px 0}
+      .case-grid{grid-template-columns:1fr;gap:22px}
+      .decision-grid{grid-template-columns:1fr;gap:10px}
+      .decision{padding:17px}
+      .result-row{grid-template-columns:1fr}
+      .closing{padding:68px 0}
+      .footer-inner{flex-direction:column;align-items:flex-start}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Lewati ke studi kasus</a>
+  <header class="header">
+    <div class="container nav">
+      <a class="brand" href="karya.html" aria-label="UKAABTABS — halaman studi kasus">
+        <span class="brand-mark">U.</span>
+        <span class="brand-text"><strong>UKAABTABS</strong><small>DESIGN NOTES / SELECTED WORKS</small></span>
+      </a>
+      <nav class="nav-links" aria-label="Navigasi halaman">
+        <a href="#dashboard">Dashboard</a>
+        <a href="#poster">Poster</a>
+        <a href="#brosur">Brosur</a>
+        <a class="back-link" href="index.html">← Buku profil 3D</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-inner">
+        <p class="eyebrow">Selected works · Design case studies</p>
+        <h1>Tiga karya.<br><span>Tiga pendekatan</span><br>visual.</h1>
+        <p class="hero-copy">Halaman ini menjelaskan tiga eksplorasi desain yang tersedia dalam arsip portfolio: dashboard analitik, poster otomotif, dan brosur properti. Fokusnya bukan sekadar hasil akhir, tetapi tujuan komunikasi, elemen visual yang dipilih, serta hal yang masih bisa diperbaiki.</p>
+        <div class="hero-meta">
+          <span>INFORMATION DESIGN</span><span>POSTER DESIGN</span><span>LAYOUT DESIGN</span>
+        </div>
+      </div>
+    </section>
+
+    <aside class="intro-note">
+      <div class="container">
+        <p><strong>Catatan transparansi:</strong> narasi studi kasus ini disusun dari file gambar dan keterangan yang tersimpan di repository. File brief, file editabel, dan catatan proses pengerjaan tidak tersedia di sana. Karena itu, bagian keputusan visual merupakan pembacaan dari hasil akhir—bukan klaim urutan proses yang belum terdokumentasi. Ketiganya ditampilkan sebagai karya portfolio, bukan proyek klien yang telah diverifikasi.</p>
+      </div>
+    </aside>
+
+    <section class="case-section" id="dashboard">
+      <div class="container">
+        <div class="case-heading">
+          <div>
+            <span class="case-index">Case study 01 / Information design</span>
+            <h2>Dashboard <span>analitik</span> penjualan</h2>
+          </div>
+          <span class="tool">Canva · sesuai keterangan arsip</span>
+        </div>
+        <div class="case-grid">
+          <figure class="visual">
+            <img src="dashboard.webp" alt="Dashboard gelap dengan grafik tren penjualan, diagram kategori produk, dan daftar negara" width="1667" height="1080" loading="lazy" decoding="async">
+            <figcaption>Visual dashboard yang tersimpan di repository. Data dan angka di dalam gambar perlu diberi label data contoh apabila bukan berasal dari sumber operasional nyata.</figcaption>
+          </figure>
+          <div class="summary">
+            <article class="info-block">
+              <h3>Tujuan rancangan</h3>
+              <p>Menggabungkan beberapa sudut pandang analitik penjualan dalam satu layar: perubahan nilai dari waktu ke waktu, komposisi kategori produk, dan ringkasan distribusi negara. Dengan struktur ini, pembaca dapat memindai ringkasan sebelum menelaah detail.</p>
+            </article>
+            <article class="info-block">
+              <h3>Isi yang ditampilkan</h3>
+              <p>Grafik garis “Product sales” dengan legenda Gross margin dan Revenue, diagram donat kategori produk, serta daftar negara beserta persentasenya. Ini adalah isi visual yang terlihat pada artefak—bukan bukti data penjualan aktual.</p>
+            </article>
+            <article class="info-block">
+              <h3>Hasil yang terlihat</h3>
+              <p>Satu komposisi dashboard yang membedakan tren, proporsi kategori, dan ringkasan per negara melalui bentuk visual yang berbeda. Karakter gelap dan panel-panel terpisah memberi kesan antarmuka analitik.</p>
+            </article>
+          </div>
+        </div>
+        <div class="decision-grid">
+          <article class="decision"><small>KEPUTUSAN 01</small><h3>Hierarki informasi</h3><p>Grafik tren ditempatkan sebagai area lebar di bagian atas, sedangkan komposisi kategori dan negara menjadi ringkasan di bawahnya.</p></article>
+          <article class="decision"><small>KEPUTUSAN 02</small><h3>Visualisasi berbeda</h3><p>Grafik garis cocok untuk membaca perubahan waktu; diagram donat membantu melihat komposisi; daftar persentase memudahkan perbandingan antarnegara.</p></article>
+          <article class="decision"><small>KEPUTUSAN 03</small><h3>Bahasa visual</h3><p>Latar gelap, panel berbingkai tipis, dan teks ringkas membentuk tampilan dashboard yang konsisten serta berorientasi data.</p></article>
+        </div>
+        <div class="result-row">
+          <article class="result"><strong>Nilai utama</strong><p>Informasi yang beragam dikumpulkan dalam satu tampilan, dengan tiap bagian memakai bentuk visual sesuai jenis informasinya.</p></article>
+          <article class="result warning"><strong>Evaluasi berikutnya</strong><p>Perjelas satuan, periode, sumber, dan status data. Jika angka hanya ilustrasi, beri label “sample data” agar tidak disalahartikan sebagai laporan bisnis nyata.</p></article>
+        </div>
+        <p class="process-note"><strong>Catatan proses:</strong> keterangan arsip menyebut Canva sebagai tools. Tahapan riset, pembuatan wireframe, dan pengujian belum terdokumentasi, jadi tidak ditulis sebagai aktivitas yang sudah pasti dilakukan.</p>
+      </div>
+    </section>
+
+    <section class="case-section alt" id="poster">
+      <div class="container">
+        <div class="case-heading">
+          <div>
+            <span class="case-index">Case study 02 / Poster design</span>
+            <h2>Poster konsep <span>Porsche 911</span></h2>
+          </div>
+          <span class="tool">Adobe Photoshop · sesuai keterangan arsip</span>
+        </div>
+        <div class="case-grid">
+          <figure class="visual poster">
+            <img src="porsche.webp" alt="Poster monokrom Porsche 911 Reimagined dengan mobil klasik, lambang merek, dan tipografi besar" width="566" height="900" loading="lazy" decoding="async">
+            <figcaption>Poster konsep otomotif dengan pendekatan monokrom dan nuansa editorial. Bukan materi resmi atau afiliasi dari Porsche.</figcaption>
+          </figure>
+          <div class="summary">
+            <article class="info-block">
+              <h3>Tujuan rancangan</h3>
+              <p>Membangun poster editorial bertema mobil klasik yang menempatkan siluet Porsche 911 sebagai fokus, sekaligus memberi konteks heritage melalui lambang merek dan judul “911 Reimagined”.</p>
+            </article>
+            <article class="info-block">
+              <h3>Komposisi yang terlihat</h3>
+              <p>Mobil berada di area tengah-bawah, lambang besar menjadi latar, sedangkan judul “PORSCHE” dan subjudul “911 REIMAGINED” membangun urutan baca. Teks pendukung ditempatkan lebih kecil di area bawah.</p>
+            </article>
+            <article class="info-block">
+              <h3>Hasil yang terlihat</h3>
+              <p>Poster bernuansa hitam-putih dengan karakter klasik dan dramatis. Kontras foto, lambang, dan tipografi membuat subjek otomotif tetap menjadi pusat perhatian.</p>
+            </article>
+          </div>
+        </div>
+        <div class="decision-grid">
+          <article class="decision"><small>KEPUTUSAN 01</small><h3>Monokrom</h3><p>Rentang abu-abu menyatukan foto mobil dan latar, memberi kesan arsip, klasik, dan lebih editorial.</p></article>
+          <article class="decision"><small>KEPUTUSAN 02</small><h3>Skala tipografi</h3><p>Nama merek berukuran besar menjadi jangkar visual; subjudul menjelaskan tema poster tanpa bersaing dengan gambar utama.</p></article>
+          <article class="decision"><small>KEPUTUSAN 03</small><h3>Kedalaman visual</h3><p>Lambang di belakang mobil membangun lapisan dan konteks, sementara mobil tetap menjadi titik fokus terdepan.</p></article>
+        </div>
+        <div class="result-row">
+          <article class="result"><strong>Nilai utama</strong><p>Identitas visual otomotif klasik disampaikan lewat perpaduan fotografi, simbol, dan tipografi yang sederhana.</p></article>
+          <article class="result warning"><strong>Evaluasi berikutnya</strong><p>Tingkatkan keterbacaan teks kecil, rapikan jarak antarjudul, dan pastikan penggunaan logo atau lambang pihak ketiga sesuai izin serta konteks karya konsep.</p></article>
+        </div>
+        <p class="process-note"><strong>Catatan proses:</strong> keterangan arsip menyebut Photoshop serta crop objek, color grading, dan penataan tipografi. File berlapis atau rekaman tahapan edit tidak tersedia untuk memeriksa urutan pengerjaannya.</p>
+      </div>
+    </section>
+
+    <section class="case-section" id="brosur">
+      <div class="container">
+        <div class="case-heading">
+          <div>
+            <span class="case-index">Case study 03 / Layout design</span>
+            <h2>Brosur promosi <span>properti</span></h2>
+          </div>
+          <span class="tool">Figma · Canva · sesuai keterangan arsip</span>
+        </div>
+        <div class="case-grid">
+          <figure class="visual brochure">
+            <img src="brosur.webp" alt="Brosur properti dengan judul Property for Sale, foto bangunan, daftar fasilitas, dan tombol Book now" width="1353" height="900" loading="lazy" decoding="async">
+            <figcaption>Brosur dengan pembagian area teks dan foto bangunan. Informasi harga serta kontak pada visual perlu diperiksa sebelum dipakai sebagai materi promosi nyata.</figcaption>
+          </figure>
+          <div class="summary">
+            <article class="info-block">
+              <h3>Tujuan rancangan</h3>
+              <p>Menyusun materi promosi properti dengan urutan informasi yang cepat dipindai: judul penawaran, foto bangunan, daftar fasilitas, lalu ajakan untuk mengambil tindakan.</p>
+            </article>
+            <article class="info-block">
+              <h3>Isi yang terlihat</h3>
+              <p>Judul “Property for Sale”, foto bangunan, daftar fasilitas seperti AC dan Wi-Fi, tombol “Book now”, serta area kontak di bagian bawah. Unsur-unsur tersebut menjadi dasar pembacaan layout.</p>
+            </article>
+            <article class="info-block">
+              <h3>Hasil yang terlihat</h3>
+              <p>Layout promosi dengan pembagian area teks dan gambar yang tegas. Foto bangunan memberi konteks produk, sementara daftar fasilitas dan tombol tindakan menambah informasi praktis.</p>
+            </article>
+          </div>
+        </div>
+        <div class="decision-grid">
+          <article class="decision"><small>KEPUTUSAN 01</small><h3>Pembagian bidang</h3><p>Area teks di sisi kiri dan foto bangunan di sisi kanan membuat informasi dan visual utama mudah dikenali secara terpisah.</p></article>
+          <article class="decision"><small>KEPUTUSAN 02</small><h3>Daftar fasilitas</h3><p>Checklist membantu pembaca memindai fasilitas satu per satu tanpa harus membaca paragraf panjang.</p></article>
+          <article class="decision"><small>KEPUTUSAN 03</small><h3>Ajakan tindakan</h3><p>Tombol “Book now” dibuat menonjol agar langkah berikutnya terlihat jelas setelah pembaca melihat penawaran.</p></article>
+        </div>
+        <div class="result-row">
+          <article class="result"><strong>Nilai utama</strong><p>Layout menggabungkan headline, foto, checklist fasilitas, dan CTA dalam satu materi promosi yang ringkas.</p></article>
+          <article class="result warning"><strong>Evaluasi berikutnya</strong><p>Samakan positioning: “Property for Sale” mengarah ke penjualan, sedangkan fasilitas dan “Book now” terasa seperti pemesanan akomodasi. Pastikan satu tujuan, lalu verifikasi harga, nomor kontak, akun sosial, dan semua klaim fasilitas.</p></article>
+        </div>
+        <p class="process-note"><strong>Catatan proses:</strong> keterangan arsip menyebut Figma dan Canva. Brief, file editabel, serta sumber harga dan kontak belum ada di repository, sehingga detail tersebut perlu divalidasi sebelum brosur diperlakukan sebagai materi publik.</p>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="container">
+        <p class="section-kicker">Next step / Portfolio growth</p>
+        <h2>Karya berikutnya dimulai dari <span>evaluasi hari ini.</span></h2>
+        <p>Untuk membuat studi kasus makin kuat, simpan file sumber yang bisa diedit, brief singkat, versi sebelum-sesudah, dan catatan keputusan desain. Dengan begitu, portfolio dapat menunjukkan bukan hanya hasil, tetapi juga cara berpikir di baliknya.</p>
+        <div class="closing-actions">
+          <a class="button primary" href="mailto:ukaabtabs@gmail.com">Diskusi lewat email ↗</a>
+          <a class="button secondary" href="index.html">Kembali ke majalah 3D ↗</a>
+          <a class="button secondary" href="https://www.instagram.com/uukays" target="_blank" rel="noopener">Instagram ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <strong>UKAABTABS.</strong>
+      <span>© 2026 Ukasyah ‘Abdurrohman · Karya pilihan dan catatan desain</span>
+    </div>
+  </footer>
+</body>
+</html>
