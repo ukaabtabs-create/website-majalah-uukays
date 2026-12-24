@@ -8,7 +8,7 @@
 <meta property="og:title" content="Ukasyah ‘Abdurrohman — Personal Profile Magazine 2026">
 <meta property="og:description" content="Ini aku, ini ceritaku. Scroll untuk membalik halaman.">
 <meta property="og:type" content="profile">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Ukasyah ‘Abdurrohman","alternateName":["Ukaab","Uu"],"birthDate":"2009-11-26","jobTitle":"Santri & desainer","address":{"@type":"PostalAddress","addressLocality":"Purbalingga","addressRegion":"Jawa Tengah","addressCountry":"ID"},"email":"mailto:ukaabtabs@gmail.com","sameAs":["https://www.instagram.com/uukays"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Ukasyah ‘Abdurrohman","alternateName":["Ukaab","Uu"],"jobTitle":"Santri & desainer","address":{"@type":"PostalAddress","addressLocality":"Purbalingga","addressRegion":"Jawa Tengah","addressCountry":"ID"},"email":"mailto:ukaabtabs@gmail.com","sameAs":["https://www.instagram.com/uukays"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
@@ -119,12 +119,25 @@ h2,.cover h1{--d:3}.big{--d:3.5}.box{--d:2.6}.btn{--d:2.2}.fg{--d:1.4}.pn{--d:.5
  .ph img{scale:1}
 }
 @media (max-width:759px){.bar{font-size:10px}.hide-m{display:none}}
+
+/* ACCESSIBILITY + NAVIGATION UPGRADE */
+.skip-link{position:fixed;z-index:100;top:12px;left:12px;padding:12px 16px;background:#fffaf1;color:#17232b;border-radius:8px;transform:translateY(-160%);font:600 14px Arial,sans-serif}
+.skip-link:focus{transform:translateY(0);outline:3px solid #d65a35;outline-offset:3px}
+:where(a,button,[tabindex]):focus-visible{outline:3px solid #f2b85b;outline-offset:4px}
+.page-controls{position:fixed;z-index:60;left:50%;bottom:calc(42px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;gap:8px;align-items:center;justify-content:center;width:max-content;max-width:calc(100vw - 24px)}
+.page-controls button{border:1px solid rgba(255,255,255,.28);border-radius:999px;background:#173d4c;color:#fffaf1;padding:10px 16px;font:600 13px Arial,sans-serif;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.25)}
+.page-controls button:hover{background:#d65a35}
+.page-controls button:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:759px){.page-controls{bottom:calc(38px + env(safe-area-inset-bottom,0px))}.page-controls button{padding:9px 13px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){.skip-link{transition:none}}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#book">Lewati ke majalah</a>
 <div class="bar top"><a href="#" data-go="0">Ukasyah<b>.</b></a><span class="hide-m">Personal Profile Magazine · Vol. 01 / 2026</span><span id="clock">WIB</span></div>
-<main class="scroll" id="scroll"><div class="stage"><div class="book" id="book"></div></div></main>
-<div class="bar bot"><span>Scroll untuk membalik halaman</span><span id="count">00 / 00</span></div>
+<main class="scroll" id="scroll"><div class="stage"><div class="book" id="book" tabindex="-1" aria-label="Majalah profil Ukasyah"></div></div></main>
+<div class="bar bot"><span>Scroll untuk membalik halaman</span><span id="count" aria-live="polite" aria-atomic="true">00 / 00</span></div>
+<nav class="page-controls" aria-label="Navigasi halaman"><button type="button" data-step="-1" aria-label="Halaman sebelumnya">← Sebelumnya</button><button type="button" data-step="1" aria-label="Halaman berikutnya">Berikutnya →</button></nav>
 <script>
 (function(){
 var E=encodeURI,pad=function(n){return String(n).padStart(2,"0")};
@@ -132,14 +145,14 @@ var D="assets/magazine/";
 function H(k,t,s){return '<p class="k">'+k+'</p><h2>'+t+'</h2>'+(s?'<p class="q">'+s+'</p>':"")}
 function I(n,t,d,x){return '<div class="it"><b>'+n+'</b><div><h3>'+t+'</h3>'+(d?'<p>'+d+'</p>':"")+(x?'<p class="s">'+x+'</p>':"")+'</div></div>'}
 function G(l,v){return '<div><p class="k">'+l+'</p><h3>'+v+'</h3></div>'}
-function PH(f,alt,cap,h){return '<figure class="fg" style="--ph:'+h+'"><a class="ph" href="'+E(D+f)+'" target="_blank" rel="noopener" aria-label="Buka foto: '+alt+'"><img loading="lazy" src="'+E(D+f)+'" alt="'+alt+'"></a><figcaption>'+cap+'</figcaption></figure>'}
+function PH(f,alt,cap,h){var priority=f==="cover.jpg";return '<figure class="fg" style="--ph:'+h+'"><a class="ph" href="'+E(D+f)+'" target="_blank" rel="noopener" aria-label="Buka foto: '+alt+'"><img '+(priority?'loading="eager" fetchpriority="high"':'loading="lazy"')+' decoding="async" src="'+E(D+f)+'" alt="'+alt+'"></a><figcaption>'+cap+'</figcaption></figure>'}
 function pg(c){return '<div class="pg">'+c+'</div>'}
 var toc=[["Who am I",2],["My story",4],["My education",5],["Personality",6],["My hobbies",7],["My talents",8],["Creative world",9],["School life",12],["Friends & people",13],["Achievements",14],["My skills",15],["My values",16],["My favorites",17],["Dream & future",18]];
 var P=[
 /*0*/'<div class="cover"><div class="top"><p class="k">Personal Profile Magazine · Vol. 01 / 2026</p><h1>UKASYAH</h1><p class="k">‘Abdurrohman · Santri · Desainer · XI Taisiru Ar Rahman</p></div><div class="bot">'+PH("cover.jpg","Ukasyah di Puncak Padang Ilalang","Puncak Padang Ilalang, 2026. Di antara hafalan dan langkah kaki.","100%")+'<p class="q">Ini aku, ini ceritaku.</p></div></div>',
 /*1*/pg(H("Daftar isi · Vol. 01 / 2026","Contents")+'<nav class="toc">'+toc.map(function(t,i){return '<a href="#" data-go="'+t[1]+'"><b>'+pad(i+1)+'</b><span>'+t[0]+'</span><i>P. '+pad(t[1])+'</i></a>'}).join("")+'</nav>'),
 /*2*/pg(H("01 · Biodata & perkenalan diri","Who<br>am I?")+PH("potret.jpg","Potret Ukasyah","Potret diri, 2026. ‘Belajar jadi bermanfaat.","42%")+'<p class="q">Nama saya Ukasyah ‘Abdurrohman. Teman-teman memanggil saya Ukaab atau Uu. Saya lahir dan tumbuh di Purbalingga, lalu menempuh pendidikan sebagai santri di Taisiru Ar Rahman.</p>'),
-/*3*/pg(H("Biodata","About <span style='color:var(--blue)'>me</span>")+'<div class="g2">'+G("Nama lengkap","Ukasyah ‘Abdurrohman")+G("Nama panggilan","Ukaab / Uu")+G("Tempat, tgl lahir","Purbalingga, 26 Nov 2009")+G("Kelas","XI · Taisiru Ar Rahman")+G("Hobi","Main bola, memancing")+G("Makanan favorit","Mi ayam")+G("Warna favorit","Hitam, pink, navy")+G("Mapel favorit","Nahwu, Ushul Tafsir, B. Arab, IT")+'</div><div class="g2" style="grid-template-columns:1fr">'+G("Alamat","Karangbanjar, Purbalingga, Jawa Tengah, Indonesia")+'</div><p class="k" style="margin-top:.4em">About me</p><p>Sebagai santri, saya tumbuh di lingkungan yang menempa <b>kemandirian, kepemimpinan, dan kerja sama tim</b> setiap hari. Saya memiliki fondasi karakter yang kuat dalam kejujuran, adaptabilitas, dan komitmen menyelesaikan tugas. Saat ini saya fokus mengembangkan diri di bidang <b>IT, tahfidz, dan bahasa Arab</b>, dan siap memberi kontribusi yang profesional sekaligus amanah.</p>'),
+/*3*/pg(H("Biodata","About <span style='color:var(--blue)'>me</span>")+'<div class="g2">'+G("Nama lengkap","Ukasyah ‘Abdurrohman")+G("Nama panggilan","Ukaab / Uu")+G("Domisili","Purbalingga, Jawa Tengah")+G("Kelas","XI · Taisiru Ar Rahman")+G("Hobi","Main bola, memancing")+G("Makanan favorit","Mi ayam")+G("Warna favorit","Hitam, pink, navy")+G("Mapel favorit","Nahwu, Ushul Tafsir, B. Arab, IT")+'</div><div class="g2" style="grid-template-columns:1fr">'+'</div><p class="k" style="margin-top:.4em">About me</p><p>Sebagai santri, saya tumbuh di lingkungan yang menempa <b>kemandirian, kepemimpinan, dan kerja sama tim</b> setiap hari. Saya memiliki fondasi karakter yang kuat dalam kejujuran, adaptabilitas, dan komitmen menyelesaikan tugas. Saat ini saya fokus mengembangkan diri di bidang <b>IT, tahfidz, dan bahasa Arab</b>, dan siap memberi kontribusi yang profesional sekaligus amanah.</p>'),
 /*4*/pg(H("02 · Cerita perjalanan saya","My story","Perjalanan saya tidak dimulai dari ruang kelas desain. Ia dimulai dari bangku mengaji, dari jadwal pondok yang ketat, dan dari kebiasaan bangun sebelum matahari.")+I("2009","Lahir di Purbalingga","Lahir dengan rasa ingin tahu besar, dibesarkan di lingkungan yang menanamkan akhlak, kemandirian, dan kerja keras.")+I("2018","Masuk SDIT","Mengenal kehidupan SDIT. Kedisiplinan dan kebiasaan mengaji mulai dibentuk setiap hari.")+I("2024","Menjadi santri SMA","Hidup sebagai santri senior menempa mental untuk lebih mandiri dan belajar memimpin.")+I("2026","Mulai belajar desain","Menemukan ketertarikan besar di dunia kreatif dan belajar desain otodidak di sela waktu mengaji.")+'<div class="box"><p class="k">Future</p><p class="q">Menjadi desainer grafis / UI designer profesional yang tetap membawa nilai-nilai santri yang amanah.</p></div>'),
 /*5*/pg(H("03 · Perjalanan pendidikan saya","My education","Empat jenjang, satu benang merah: belajar untuk jadi berguna.")+I("01","TA Harapan Shaleh · TK/PAUD","2013 — 2015. Pertama kali belajar bersosialisasi, menggambar, dan tampil berani di depan banyak teman.","Guru berkesan: Ust. Abdur · Favorit: membaca Al-Qur’an, mewarnai")+I("02","SDIT Nurul Huda · SD","2015 — 2021. Belajar hidup mandiri sejak dini dan menghafal Al-Qur’an dasar.","Guru berkesan: Ust. Madhi · Favorit: Bahasa Arab")+I("03","Ponpes BinBaz 4 Wangon · SMP","2021 — 2024. Menjadi pengurus organisasi santri yang melatih kepemimpinan dan kerja sama tim.","Guru berkesan: Ust. Yusuf · Favorit: nahwu, shorof, tauhid")+I("04","Taisiru Ar Rahman · SMA/SMK","2024 — sekarang. Santri senior yang mengoordinasi kegiatan pondok dan mendalami keahlian digital secara mandiri.","Favorit: Bahasa Arab, IT, Nahwu")),
 /*6*/pg(H("04 · Siapa saya?","My personality")+PH("voli-malam.jpg","Latihan voli malam","Latihan voli malam, kebersamaan yang membentuk karakter.","27%")+'<div class="cols">'+["Pendiam","Ramah","Kreatif","Humoris","Disiplin","Sabar","Percaya diri","Pemalu","Suka membantu","Suka bekerja sama"].map(function(t,i){return '<p class="tag"><b>'+pad(i+1)+'</b>'+t+'</p>'}).join("")+'</div><p class="k">Menurut saya</p><p>Saya pribadi yang <b>disiplin, berintegritas tinggi, dan cepat beradaptasi</b>. Latar belakang pesantren menempa ketahanan mental untuk tetap tenang di bawah tekanan dan menyelesaikan tanggung jawab secara amanah. Rasa ingin tahu yang besar membuat saya senang belajar hal baru secara otodidak, terutama teknologi dan desain.</p>'),
@@ -179,11 +192,10 @@ function aim(x,y){if(still)return;tx=Math.max(-1,Math.min(1,x));ty=Math.max(-1,M
 addEventListener("pointermove",function(e){if(e.pointerType==="touch")return;aim(e.clientX/innerWidth*2-1,e.clientY/innerHeight*2-1)},{passive:true});
 document.addEventListener("pointerleave",function(){aim(0,0)});
 addEventListener("deviceorientation",function(e){if(e.gamma==null)return;aim(e.gamma/30,(e.beta-45)/30)},{passive:true});
-function go(p){var f=single?p:Math.ceil(p/2);scrollTo({top:f/L*max(),behavior:"smooth"})}
-document.addEventListener("click",function(e){var a=e.target.closest("[data-go]");if(a){e.preventDefault();go(+a.dataset.go)}});
-addEventListener("keydown",function(e){var t=scrollY/max()*L,n=null;
- if(/Arrow(Right|Down)/.test(e.key))n=Math.floor(t+.01)+1;if(/Arrow(Left|Up)/.test(e.key))n=Math.ceil(t-.01)-1;
- if(n!==null){e.preventDefault();scrollTo({top:Math.min(L,Math.max(0,n))/L*max(),behavior:"smooth"})}});
+function go(p){var f=single?p:Math.ceil(p/2);f=Math.min(L,Math.max(0,f));scrollTo({top:f/L*max(),behavior:still?"auto":"smooth"})}
+function stepPage(delta){var t=scrollY/max()*L;var page=single?Math.round(t):Math.round(t)*2;go(page+delta*(single?1:2))}
+document.addEventListener("click",function(e){var a=e.target.closest("[data-go]");if(a){e.preventDefault();go(+a.dataset.go);return}var step=e.target.closest("[data-step]");if(step){e.preventDefault();stepPage(+step.dataset.step)}});
+addEventListener("keydown",function(e){if(e.altKey||e.ctrlKey||e.metaKey||/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName))return;var k=e.key;if(!["ArrowRight","ArrowDown","ArrowLeft","ArrowUp","PageDown","PageUp","Home","End"].includes(k))return;e.preventDefault();if(k==="Home"){go(0);return}if(k==="End"){go(P.length-1);return}stepPage(/^(ArrowRight|ArrowDown|PageDown)$/.test(k)?1:-1)});
 var tick=false;addEventListener("scroll",function(){if(!tick){tick=true;requestAnimationFrame(function(){update();tick=false})}},{passive:true});
 var was=innerWidth<760;addEventListener("resize",function(){var s=innerWidth<760;if(s!==was){was=s;build()}else update()});
 function clock(){document.getElementById("clock").textContent="WIB "+new Date().toLocaleTimeString("id-ID",{timeZone:"Asia/Jakarta",hour:"2-digit",minute:"2-digit"}).replace(".",":")}
