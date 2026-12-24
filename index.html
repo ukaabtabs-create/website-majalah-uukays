@@ -153,10 +153,16 @@ html{background:var(--desk)}
 .end:after{content:"VOL. 01  /  2026     •     @UUKAYS";font:600 .62em var(--cond);letter-spacing:.2em;color:rgba(255,255,255,.8);margin-top:1.3em}
 @media(prefers-reduced-motion:reduce){.ph img{transition:none}}
 
-.bar.top .portfolio-entry{pointer-events:auto;color:#fff4e4;text-decoration:none;padding:.52em .85em;border:1px solid rgba(255,255,255,.34);border-radius:2em;background:rgba(16,28,39,.38);letter-spacing:.12em;backdrop-filter:blur(8px)}.bar.top .portfolio-entry:hover{background:#d65a35;border-color:#d65a35}@media(max-width:759px){.bar.top .portfolio-entry{font-size:9px;padding:.48em .7em}}</style>
+.bar.top .portfolio-entry{pointer-events:auto;color:#fff4e4;text-decoration:none;padding:.52em .85em;border:1px solid rgba(255,255,255,.34);border-radius:2em;background:rgba(16,28,39,.38);letter-spacing:.12em;backdrop-filter:blur(8px)}.bar.top .portfolio-entry:hover{background:#d65a35;border-color:#d65a35}@media(max-width:759px){.bar.top .portfolio-entry{font-size:9px;padding:.48em .7em}}
+/* Page-turn sound control */
+.sound-toggle{pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;padding:.52em .82em;border:1px solid rgba(255,255,255,.34);border-radius:2em;background:rgba(16,28,39,.42);color:#fff4e4;font:600 10px var(--cond);letter-spacing:.14em;cursor:pointer;backdrop-filter:blur(8px);transition:background .2s,border-color .2s}
+.sound-toggle:hover,.sound-toggle[aria-pressed="true"]{background:#d65a35;border-color:#d65a35}
+.sound-toggle:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:759px){.sound-toggle{font-size:9px;padding:.48em .64em;letter-spacing:.08em}}
+</style>
 </head>
 <body>
-<div class="bar top"><a href="#" data-go="0">Ukasyah<b>.</b></a><a class="portfolio-entry" href="karya.html" aria-label="Buka studi kasus karya">Karya ↗</a><span class="hide-m">Personal Profile Magazine · Vol. 01 / 2026</span><span id="clock">WIB</span></div>
+<div class="bar top"><a href="#" data-go="0">Ukasyah<b>.</b></a><button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false" title="Aktifkan efek suara membalik halaman"><span id="soundText">SOUND OFF</span></button><a class="portfolio-entry" href="karya.html" aria-label="Buka studi kasus karya">Karya ↗</a><span class="hide-m">Personal Profile Magazine · Vol. 01 / 2026</span><span id="clock">WIB</span></div>
 <main class="scroll" id="scroll"><div class="stage"><div class="book" id="book"></div></div></main>
 <div class="bar bot"><span>Scroll untuk membalik halaman</span><span id="count">00 / 00</span></div>
 <script>
@@ -192,15 +198,74 @@ var P=[
 /*19*/pg('<p class="k">My final message</p><p class="big">Keep learning,<br>keep growing.<br><span style="color:var(--blue)">Keep dreaming.</span></p><p class="q">Terima kasih sudah membaca. Ini baru awal, dan saya sedang menuju ke sana.</p><p class="k" style="margin-top:auto">Ada pertanyaan, ide, atau mau menyapa?</p><div class="row"><a class="btn" href="mailto:ukaabtabs@gmail.com">Email</a><a class="btn" href="https://www.instagram.com/uukays" target="_blank" rel="noopener">Instagram @uukays</a></div>')
 ];
 var book=document.getElementById("book"),scrollEl=document.getElementById("scroll"),countEl=document.getElementById("count"),leaves=[],L=1,single=false;
+var soundToggle=document.getElementById("soundToggle"),soundText=document.getElementById("soundText");
+var soundEnabled=false,pageAudio=null,paperNoise=null,lastPage=null,lastSfxAt=0;
+function setSoundEnabled(enabled){
+ soundEnabled=enabled;
+ soundToggle.setAttribute("aria-pressed",String(enabled));
+ soundText.textContent=enabled?"SOUND ON":"SOUND OFF";
+ soundToggle.title=enabled?"Matikan efek suara membalik halaman":"Aktifkan efek suara membalik halaman";
+}
+function preparePageAudio(){
+ var AudioEngine=window.AudioContext||window.webkitAudioContext;
+ if(!AudioEngine){soundToggle.disabled=true;soundText.textContent="NO AUDIO";soundToggle.title="Browser ini tidak mendukung efek suara";return false}
+ try{
+  if(!pageAudio){
+   pageAudio=new AudioEngine();
+   var duration=.24,frames=Math.floor(pageAudio.sampleRate*duration);
+   paperNoise=pageAudio.createBuffer(1,frames,pageAudio.sampleRate);
+   var samples=paperNoise.getChannelData(0),pink=0;
+   for(var i=0;i<frames;i++){pink=pink*.82+(Math.random()*2-1)*.18;samples[i]=pink*3.2}
+  }
+  return true;
+ }catch(error){
+  soundToggle.disabled=true;soundText.textContent="NO AUDIO";return false;
+ }
+}
+function playPageTurnSound(){
+ if(!soundEnabled||!pageAudio||!paperNoise)return;
+ var now=pageAudio.currentTime;
+ if(now-lastSfxAt<.075)return;
+ lastSfxAt=now;
+ function rustle(startDelay,duration,startFreq,endFreq,volume,q){
+  var start=now+startDelay,source=pageAudio.createBufferSource(),filter=pageAudio.createBiquadFilter(),gain=pageAudio.createGain();
+  source.buffer=paperNoise;
+  filter.type="bandpass";filter.Q.setValueAtTime(q,start);
+  filter.frequency.setValueAtTime(startFreq,start);
+  filter.frequency.exponentialRampToValueAtTime(endFreq,start+duration);
+  gain.gain.setValueAtTime(.0001,start);
+  gain.gain.linearRampToValueAtTime(volume,start+.009);
+  gain.gain.exponentialRampToValueAtTime(.0001,start+duration);
+  source.connect(filter);filter.connect(gain);gain.connect(pageAudio.destination);
+  source.start(start,0,duration);source.stop(start+duration+.015);
+ }
+ /* Dua lapis noise terfilter untuk bunyi kertas yang singkat: "srek". */
+ rustle(0,.19,3600,850,.115,.75);
+ rustle(.018,.13,7200,2100,.035,.9);
+}
+soundToggle.addEventListener("click",function(){
+ if(soundEnabled){
+  setSoundEnabled(false);
+  if(pageAudio&&pageAudio.state==="running")pageAudio.suspend().catch(function(){});
+  return;
+ }
+ if(!preparePageAudio())return;
+ var resumeTask=pageAudio.resume();
+ setSoundEnabled(true);
+ if(resumeTask&&typeof resumeTask.catch==="function"){
+  resumeTask.catch(function(){setSoundEnabled(false);});
+ }
+});
+
 function pn(i){return i>0?'<span class="pn">'+pad(i)+'</span>':""}
 function mk(f,b,i){var l=document.createElement("div");l.className="leaf";
  l.innerHTML='<div class="face front paper">'+f+pn(i)+'<i class="sh"></i></div>'+(b?'<div class="face back paper">'+b+pn(i+1)+'<i class="sh"></i></div>':"");return l}
 function build(){single=innerWidth<760;book.className="book"+(single?" single":"");
  book.innerHTML='<div class="end"><p class="k">Personal Profile 2026</p><h2>UKASYAH</h2><p class="k">Kelas XI · Taisiru Ar Rahman</p><p class="k">Purbalingga, Jawa Tengah, Indonesia</p></div>';
  leaves=[];if(single)P.forEach(function(h,i){leaves.push(mk(h,"",i))});else for(var i=0;i<P.length;i+=2)leaves.push(mk(P[i],P[i+1],i));
- leaves.forEach(function(l){book.appendChild(l)});L=leaves.length;scrollEl.style.height=(L*55+100)+"svh";update()}
+ leaves.forEach(function(l){book.appendChild(l)});L=leaves.length;scrollEl.style.height=(L*55+100)+"svh";lastPage=Math.floor(Math.min(L,Math.max(0,scrollY/max()*L))+.001);update()}
 function max(){return Math.max(1,scrollEl.offsetHeight-innerHeight)}
-function update(){var t=Math.min(L,Math.max(0,scrollY/max()*L));
+function update(){var t=Math.min(L,Math.max(0,scrollY/max()*L));var pageNow=Math.floor(t+.001);if(lastPage===null)lastPage=pageNow;else if(pageNow!==lastPage){playPageTurnSound();lastPage=pageNow;}
  leaves.forEach(function(l,i){var a=Math.min(1,Math.max(0,t-i)),e=a<.5?2*a*a:1-Math.pow(-2*a+2,2)/2;
   l.style.transform="rotateY("+(-180*e)+"deg)";l.style.setProperty("--a",e);l.style.zIndex=e>.5?i+1:L-i+1});
  var w=book.offsetWidth/(single?1:2);book.style.transform=single?"":"translateX("+(-w/2*(1-Math.min(1,t)))+"px)";
