@@ -162,7 +162,8 @@ html{background:var(--desk)}
 </style>
 </head>
 <body>
-<div class="bar top"><a href="#" data-go="0">Ukasyah<b>.</b></a><button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false" title="Aktifkan efek suara membalik halaman"><span id="soundText">SOUND OFF</span></button><a class="portfolio-entry" href="karya.html" aria-label="Buka studi kasus karya">Karya ↗</a><span class="hide-m">Personal Profile Magazine · Vol. 01 / 2026</span><span id="clock">WIB</span></div>
+<div class="bar top"><a href="#" data-go="0">Ukasyah<b>.</b></a><button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true" title="Matikan efek suara membalik halaman"><span id="soundText">SOUND ON</span></button><a class="portfolio-entry" href="karya.html" aria-label="Buka studi kasus karya">Karya ↗</a><span class="hide-m">Personal Profile Magazine · Vol. 01 / 2026</span><span id="clock">WIB</span></div>
+<audio id="pageTurnAudio" preload="auto" src="assets/page-turn.mp3"></audio>
 <main class="scroll" id="scroll"><div class="stage"><div class="book" id="book"></div></div></main>
 <div class="bar bot"><span>Scroll untuk membalik halaman</span><span id="count">00 / 00</span></div>
 <script>
@@ -199,66 +200,44 @@ var P=[
 ];
 var book=document.getElementById("book"),scrollEl=document.getElementById("scroll"),countEl=document.getElementById("count"),leaves=[],L=1,single=false;
 var soundToggle=document.getElementById("soundToggle"),soundText=document.getElementById("soundText");
-var soundEnabled=false,pageAudio=null,paperNoise=null,lastPage=null,lastSfxAt=0;
+var soundEnabled=true,pageAudio=document.getElementById("pageTurnAudio"),lastPage=null,pendingPageSound=false;
+if(pageAudio)pageAudio.volume=1;
 function setSoundEnabled(enabled){
  soundEnabled=enabled;
  soundToggle.setAttribute("aria-pressed",String(enabled));
  soundText.textContent=enabled?"SOUND ON":"SOUND OFF";
  soundToggle.title=enabled?"Matikan efek suara membalik halaman":"Aktifkan efek suara membalik halaman";
-}
-function preparePageAudio(){
- var AudioEngine=window.AudioContext||window.webkitAudioContext;
- if(!AudioEngine){soundToggle.disabled=true;soundText.textContent="NO AUDIO";soundToggle.title="Browser ini tidak mendukung efek suara";return false}
- try{
-  if(!pageAudio){
-   pageAudio=new AudioEngine();
-   var duration=.24,frames=Math.floor(pageAudio.sampleRate*duration);
-   paperNoise=pageAudio.createBuffer(1,frames,pageAudio.sampleRate);
-   var samples=paperNoise.getChannelData(0),pink=0;
-   for(var i=0;i<frames;i++){pink=pink*.82+(Math.random()*2-1)*.18;samples[i]=pink*3.2}
-  }
-  return true;
- }catch(error){
-  soundToggle.disabled=true;soundText.textContent="NO AUDIO";return false;
- }
+ if(!enabled&&pageAudio){pageAudio.pause();pageAudio.currentTime=0;pendingPageSound=false;}
 }
 function playPageTurnSound(){
- if(!soundEnabled||!pageAudio||!paperNoise)return;
- var now=pageAudio.currentTime;
- if(now-lastSfxAt<.075)return;
- lastSfxAt=now;
- /* Satu sapuan noise dengan nada turun: efek kertas "sreeek". */
- var duration=.24;
- var source=pageAudio.createBufferSource();
- var filter=pageAudio.createBiquadFilter();
- var gain=pageAudio.createGain();
- source.buffer=paperNoise;
- filter.type="bandpass";
- filter.Q.setValueAtTime(.82,now);
- filter.frequency.setValueAtTime(4200,now);
- filter.frequency.exponentialRampToValueAtTime(680,now+duration);
- gain.gain.setValueAtTime(.0001,now);
- gain.gain.linearRampToValueAtTime(.12,now+.014);
- gain.gain.exponentialRampToValueAtTime(.0001,now+duration);
- source.connect(filter);
- filter.connect(gain);
- gain.connect(pageAudio.destination);
- source.start(now,0,duration);
- source.stop(now+duration+.015);
+ if(!soundEnabled||!pageAudio)return;
+ try{
+  pageAudio.currentTime=0;
+  var playTask=pageAudio.play();
+  if(playTask&&typeof playTask.catch==="function"){
+   playTask.catch(function(){pendingPageSound=true;});
+  }
+ }catch(error){pendingPageSound=true;}
 }
-soundToggle.addEventListener("click",function(){
- if(soundEnabled){
-  setSoundEnabled(false);
-  if(pageAudio&&pageAudio.state==="running")pageAudio.suspend().catch(function(){});
-  return;
- }
- if(!preparePageAudio())return;
- var resumeTask=pageAudio.resume();
- setSoundEnabled(true);
- if(resumeTask&&typeof resumeTask.catch==="function"){
-  resumeTask.catch(function(){setSoundEnabled(false);});
- }
+function unlockPendingPageSound(event){
+ if(!soundEnabled||!pendingPageSound||!pageAudio)return;
+ if(event&&event.target&&event.target.closest&&event.target.closest("#soundToggle"))return;
+ pendingPageSound=false;
+ try{
+  pageAudio.currentTime=0;
+  var playTask=pageAudio.play();
+  if(playTask&&typeof playTask.catch==="function"){
+   playTask.catch(function(){pendingPageSound=true;});
+  }
+ }catch(error){pendingPageSound=true;}
+}
+["pointerdown","touchstart","keydown","click"].forEach(function(eventName){
+ document.addEventListener(eventName,unlockPendingPageSound,{passive:true});
 });
+soundToggle.addEventListener("click",function(){
+ setSoundEnabled(!soundEnabled);
+});
+setSoundEnabled(true);
 
 function pn(i){return i>0?'<span class="pn">'+pad(i)+'</span>':""}
 function mk(f,b,i){var l=document.createElement("div");l.className="leaf";
