@@ -164,7 +164,8 @@ body.mobile-horizontal{overflow:hidden;height:100%;touch-action:none}body.mobile
 <body>
 <div class="bar top"><a href="#" data-go="0">Ukasyah<b>.</b></a><button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false" title="Aktifkan efek suara membalik halaman"><span id="soundText">SOUND OFF</span></button><a class="portfolio-entry" href="karya.html" aria-label="Buka studi kasus karya">Karya ↗</a><span class="hide-m">Personal Profile Magazine · Vol. 01 / 2026</span><span id="clock">WIB</span></div>
 <main class="scroll" id="scroll"><div class="stage"><div class="book" id="book"></div></div></main>
-<div class="bar bot"><span>Scroll untuk membalik halaman</span><span id="count">00 / 00</span></div>\n<div class="photo-viewer" id="photoViewer" role="dialog" aria-modal="true" aria-label="Foto"><button class="viewer-close" id="viewerClose" type="button">← KEMBALI KE HALAMAN</button><img id="viewerImage" alt=""><div class="viewer-caption" id="viewerCaption"></div></div>
+<div class="bar bot"><span>Scroll untuk membalik halaman</span><span id="count">00 / 00</span></div>
+<div class="photo-viewer" id="photoViewer" role="dialog" aria-modal="true" aria-label="Foto"><button class="viewer-close" id="viewerClose" type="button">← KEMBALI KE HALAMAN</button><img id="viewerImage" alt=""><div class="viewer-caption" id="viewerCaption"></div></div>
 <script>
 (function(){
 var E=encodeURI,pad=function(n){return String(n).padStart(2,"0")};
@@ -266,7 +267,8 @@ var photoViewer=document.getElementById("photoViewer"),viewerImage=document.getE
 function closePhoto(){photoViewer.classList.remove("open");document.body.classList.remove("viewer-open");viewerImage.removeAttribute("src");if(lastPhotoFocus)lastPhotoFocus.focus();}
 document.addEventListener("click",function(e){var link=e.target.closest("a[data-photo]");if(link){e.preventDefault();lastPhotoFocus=link;viewerImage.src=link.getAttribute("data-photo");viewerImage.alt=link.getAttribute("data-alt")||"Foto";viewerCaption.textContent=link.getAttribute("data-alt")||" ";photoViewer.classList.add("open");document.body.classList.add("viewer-open");viewerClose.focus();}});
 viewerClose.addEventListener("click",closePhoto);photoViewer.addEventListener("click",function(e){if(e.target===photoViewer)closePhoto();});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&photoViewer.classList.contains("open"))closePhoto();});
-\nfunction pn(i){return i>0?'<span class="pn">'+pad(i)+'</span>':""}
+
+function pn(i){return i>0?'<span class="pn">'+pad(i)+'</span>':""}
 function mk(f,b,i){var l=document.createElement("div");l.className="leaf";
  l.innerHTML='<div class="face front paper">'+f+pn(i)+'<i class="sh"></i></div>'+(b?'<div class="face back paper">'+b+pn(i+1)+'<i class="sh"></i></div>':"");return l}
 function build(){single=innerWidth<900;document.body.classList.toggle("mobile-horizontal",single);if(single){mobilePage=0;window.scrollTo(0,0)}book.className="book"+(single?" single":"");
