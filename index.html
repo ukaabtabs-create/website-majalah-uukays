@@ -159,6 +159,7 @@ h2,.cover h1{--d:3}.big{--d:3.5}.box{--d:2.6}.btn{--d:2.2}.fg{--d:1.4}.pn{--d:.5
 /* Low-power touch mode: avoid 3D page transforms and parallax repainting */
 @media (pointer:coarse), (max-width:899px){.book{filter:none!important;perspective:none!important;transform:none!important}.book.single .leaf{transform:none!important;backface-visibility:visible;-webkit-backface-visibility:visible;transition:none!important;will-change:auto}.book.single .leaf .face{backface-visibility:visible;-webkit-backface-visibility:visible}.book.single .leaf .back{display:none}.book.single .ph img{transform:none!important;translate:none!important;scale:1!important;transition:none!important}.book.single .pg :is(.k,h2,h3,p,.q,.s,.it,.tag,.box,.big,.btn,.fg,figcaption,.toc a,.g2>div),.book.single .cover :is(h1,.k,.q,.fg),.book.single .end>*,.book.single .pn{translate:none!important;transition:none!important}.book.single .sh{display:none}}
 @media (max-width:899px){.stage{height:100svh;min-height:0}.book.single{filter:none}}
+body.mobile-horizontal{overflow:hidden;height:100%;touch-action:none}body.mobile-horizontal .scroll{height:100svh;overflow:hidden}body.mobile-horizontal .stage{position:fixed;inset:0;height:100svh;touch-action:none}body.mobile-horizontal .bar{z-index:60}
 </style>
 </head>
 <body>
@@ -198,7 +199,7 @@ var P=[
 /*19*/pg('<p class="k">My final message</p><p class="big">Keep learning,<br>keep growing.<br><span style="color:var(--blue)">Keep dreaming.</span></p><p class="q">Terima kasih sudah membaca. Ini baru awal, dan saya sedang menuju ke sana.</p><p class="k" style="margin-top:auto">Ada pertanyaan, ide, atau mau menyapa?</p><div class="row"><a class="btn" href="mailto:ukaabtabs@gmail.com">Email</a><a class="btn" href="https://www.instagram.com/uukays" target="_blank" rel="noopener">Instagram @uukays</a></div>')
 ];
 var mx=0,my=0,tx=0,ty=0,bx="",raf=0,touchMode=matchMedia("(pointer: coarse)").matches,still=matchMedia("(prefers-reduced-motion:reduce)").matches||touchMode;
-var book=document.getElementById("book"),scrollEl=document.getElementById("scroll"),countEl=document.getElementById("count"),leaves=[],L=1,single=false,activeLeaf=-1,maxScroll=1;
+var book=document.getElementById("book"),scrollEl=document.getElementById("scroll"),countEl=document.getElementById("count"),leaves=[],L=1,single=false,activeLeaf=-1,maxScroll=1,mobilePage=0;
 var soundToggle=document.getElementById("soundToggle"),soundText=document.getElementById("soundText");
 var soundEnabled=false,pageAudio=null,paperNoise=null,lastPage=null,lastSfxAt=0;
 function setSoundEnabled(enabled){
@@ -270,12 +271,12 @@ viewerClose.addEventListener("click",closePhoto);photoViewer.addEventListener("c
 function pn(i){return i>0?'<span class="pn">'+pad(i)+'</span>':""}
 function mk(f,b,i){var l=document.createElement("div");l.className="leaf";
  l.innerHTML='<div class="face front paper">'+f+pn(i)+'<i class="sh"></i></div>'+(b?'<div class="face back paper">'+b+pn(i+1)+'<i class="sh"></i></div>':"");return l}
-function build(){single=innerWidth<900;book.className="book"+(single?" single":"");
+function build(){single=innerWidth<900;document.body.classList.toggle("mobile-horizontal",single);if(single){mobilePage=0;window.scrollTo(0,0)}book.className="book"+(single?" single":"");
  book.innerHTML='<div class="end"><p class="k">Personal Profile 2026</p><h2>UKASYAH</h2><p class="k">Kelas XI · Taisiru Ar Rahman</p><p class="k">Purbalingga, Jawa Tengah, Indonesia</p></div>';
  leaves=[];if(single)P.forEach(function(h,i){leaves.push(mk(h,"",i))});else for(var i=0;i<P.length;i+=2)leaves.push(mk(P[i],P[i+1],i));
- leaves.forEach(function(l){l.style.visibility="hidden";book.appendChild(l)});L=leaves.length;activeLeaf=-1;scrollEl.style.height=(L*55+100)+"svh";maxScroll=Math.max(1,scrollEl.offsetHeight-innerHeight);lastPage=Math.floor(Math.min(L,Math.max(0,scrollY/max()*L))+.001);update()}
+ leaves.forEach(function(l){l.style.visibility="hidden";book.appendChild(l)});L=leaves.length;activeLeaf=-1;scrollEl.style.height=single?"100svh":(L*55+100)+"svh";maxScroll=Math.max(1,scrollEl.offsetHeight-innerHeight);lastPage=single?mobilePage:Math.floor(Math.min(L,Math.max(0,scrollY/max()*L))+.001);update()}
 function max(){return maxScroll}
-function update(){var t=Math.min(L,Math.max(0,scrollY/max()*L));var pageNow=Math.floor(t+.001);if(lastPage===null)lastPage=pageNow;else if(pageNow!==lastPage){playPageTurnSound();lastPage=pageNow;}
+function update(){var t=single?mobilePage:Math.min(L,Math.max(0,scrollY/max()*L));var pageNow=Math.floor(t+.001);if(lastPage===null)lastPage=pageNow;else if(pageNow!==lastPage){playPageTurnSound();lastPage=pageNow;}
  if(single){var active=Math.min(L-1,Math.max(0,Math.floor(t)));if(active!==activeLeaf){if(activeLeaf>=0){leaves[activeLeaf].style.visibility="hidden";leaves[activeLeaf].style.pointerEvents="none"}var current=leaves[active];current.style.visibility="visible";current.style.opacity="1";current.style.zIndex="2";current.style.pointerEvents="auto";current.style.transform="none";activeLeaf=active;}book.style.transform="none";}else{leaves.forEach(function(l,i){var a=Math.min(1,Math.max(0,t-i)),e=a<.5?2*a*a:1-Math.pow(-2*a+2,2)/2;l.style.visibility="visible";l.style.opacity="1";l.style.pointerEvents="auto";l.style.transform="rotateY("+(-180*e)+"deg)";l.style.setProperty("--a",e);l.style.zIndex=e>.5?i+1:L-i+1});var w=book.offsetWidth/2;bx="translateX("+(-w/2*(1-Math.min(1,t)))+"px)";tilt();}
  countEl.textContent=pad(Math.round(t))+" / "+pad(L)}
 function tilt(){book.style.transform=(bx+(still?"":" rotateX("+(-my*2)+"deg) rotateY("+(mx*2.5)+"deg)")).trim()}
@@ -285,11 +286,14 @@ function aim(x,y){if(still)return;tx=Math.max(-1,Math.min(1,x));ty=Math.max(-1,M
 addEventListener("pointermove",function(e){if(e.pointerType==="touch")return;aim(e.clientX/innerWidth*2-1,e.clientY/innerHeight*2-1)},{passive:true});
 document.addEventListener("pointerleave",function(){aim(0,0)});
 addEventListener("deviceorientation",function(e){if(e.gamma==null)return;aim(e.gamma/30,(e.beta-45)/30)},{passive:true});
-function go(p){var f=single?p:Math.ceil(p/2);scrollTo({top:f/L*max(),behavior:single?"auto":"smooth"})}
+function go(p){if(single){mobilePage=Math.max(0,Math.min(L-1,Math.round(p)));update();return}var f=Math.ceil(p/2);scrollTo({top:f/L*max(),behavior:"smooth"})}
 document.addEventListener("click",function(e){var a=e.target.closest("[data-go]");if(a){e.preventDefault();go(+a.dataset.go)}});
-addEventListener("keydown",function(e){var t=scrollY/max()*L,n=null;
+addEventListener("keydown",function(e){var t=single?mobilePage:scrollY/max()*L,n=null;
  if(/Arrow(Right|Down)/.test(e.key))n=Math.floor(t+.01)+1;if(/Arrow(Left|Up)/.test(e.key))n=Math.ceil(t-.01)-1;
- if(n!==null){e.preventDefault();scrollTo({top:Math.min(L,Math.max(0,n))/L*max(),behavior:single?"auto":"smooth"})}});
+ if(n!==null){e.preventDefault();if(single){mobilePage=Math.max(0,Math.min(L-1,n));update()}else scrollTo({top:Math.min(L,Math.max(0,n))/L*max(),behavior:"smooth"})}});
+var swipeStart=null,stage=document.querySelector(".stage");
+stage.addEventListener("touchstart",function(e){if(!single||!e.touches.length)return;var target=e.target;if(target.closest("a,button,.photo-viewer")){swipeStart=null;return}swipeStart={x:e.touches[0].clientX,y:e.touches[0].clientY}},{passive:true});
+stage.addEventListener("touchend",function(e){if(!single||!swipeStart||!e.changedTouches.length)return;var dx=e.changedTouches[0].clientX-swipeStart.x,dy=e.changedTouches[0].clientY-swipeStart.y;swipeStart=null;if(Math.abs(dx)<42||Math.abs(dx)<Math.abs(dy)*1.25)return;mobilePage=Math.max(0,Math.min(L-1,mobilePage+(dx<0?1:-1)));update();},{passive:true});
 var tick=false;addEventListener("scroll",function(){if(!tick){tick=true;requestAnimationFrame(function(){update();tick=false})}},{passive:true});
 var was=innerWidth<900;addEventListener("resize",function(){var s=innerWidth<900;if(s!==was){was=s;build()}else{maxScroll=Math.max(1,scrollEl.offsetHeight-innerHeight);update()}});
 function clock(){document.getElementById("clock").textContent="WIB "+new Date().toLocaleTimeString("id-ID",{timeZone:"Asia/Jakarta",hour:"2-digit",minute:"2-digit"}).replace(".",":")}
