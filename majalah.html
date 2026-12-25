@@ -292,8 +292,10 @@ addEventListener("keydown",function(e){var t=single?mobilePage:scrollY/max()*L,n
  if(/Arrow(Right|Down)/.test(e.key))n=Math.floor(t+.01)+1;if(/Arrow(Left|Up)/.test(e.key))n=Math.ceil(t-.01)-1;
  if(n!==null){e.preventDefault();if(single){mobilePage=Math.max(0,Math.min(L-1,n));update()}else scrollTo({top:Math.min(L,Math.max(0,n))/L*max(),behavior:"smooth"})}});
 var swipeStart=null,stage=document.querySelector(".stage");
-stage.addEventListener("touchstart",function(e){if(!single||!e.touches.length)return;var target=e.target;if(target.closest("a,button,.photo-viewer")){swipeStart=null;return}swipeStart={x:e.touches[0].clientX,y:e.touches[0].clientY}},{passive:true});
-stage.addEventListener("touchend",function(e){if(!single||!swipeStart||!e.changedTouches.length)return;var dx=e.changedTouches[0].clientX-swipeStart.x,dy=e.changedTouches[0].clientY-swipeStart.y;swipeStart=null;if(Math.abs(dx)<42||Math.abs(dx)<Math.abs(dy)*1.25)return;mobilePage=Math.max(0,Math.min(L-1,mobilePage+(dx<0?1:-1)));update();},{passive:true});
+function finishSwipe(x,y){if(!single||!swipeStart)return;var dx=x-swipeStart.x,dy=y-swipeStart.y;swipeStart=null;if(Math.abs(dx)<35||Math.abs(dx)<Math.abs(dy)*1.15)return;var next=Math.max(0,Math.min(L-1,mobilePage+(dx<0?1:-1)));if(next!==mobilePage){mobilePage=next;update();}}
+stage.addEventListener("pointerdown",function(e){if(!single||e.pointerType==="mouse")return;var target=e.target;if(target.closest("a,button,.photo-viewer")){swipeStart=null;return}swipeStart={x:e.clientX,y:e.clientY,id:e.pointerId};},{passive:true});
+document.addEventListener("pointerup",function(e){if(!swipeStart||e.pointerId!==swipeStart.id)return;finishSwipe(e.clientX,e.clientY);},{passive:true});
+document.addEventListener("pointercancel",function(){swipeStart=null;},{passive:true});
 var tick=false;addEventListener("scroll",function(){if(!tick){tick=true;requestAnimationFrame(function(){update();tick=false})}},{passive:true});
 var was=innerWidth<900;addEventListener("resize",function(){var s=innerWidth<900;if(s!==was){was=s;build()}else{maxScroll=Math.max(1,scrollEl.offsetHeight-innerHeight);update()}});
 function clock(){document.getElementById("clock").textContent="WIB "+new Date().toLocaleTimeString("id-ID",{timeZone:"Asia/Jakarta",hour:"2-digit",minute:"2-digit"}).replace(".",":")}
